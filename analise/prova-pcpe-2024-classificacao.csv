@@ -1,0 +1,61 @@
+questao,disciplina,itens_do_edital,topicos
+1,Legislação Estadual,1,Constituição do Estado de Pernambuco (artigos 101 a 105-B).
+2,Legislação Estadual,2,Lei nº 6.425/1972 (Estatuto do Policial Civil).
+3,Legislação Estadual,3,Lei nº 6.123/1968 (Estatuto do Servidor de PE).
+4,Legislação Estadual,4,Lei Complementar nº 137/2008 (PCCV da PC-PE).
+5,Direito Constitucional,1.1 + 1.2 + 2 + 3,"Princípios fundamentais. | Poderes constituintes originário, derivado e decorrente. | Aplicabilidade das normas constitucionais. | Direitos e garantias fundamentais."
+6,Direito Constitucional,4.1 + 5.1,"Estado federal, União, estados, DF, municípios e territórios | Disposições gerais, servidores públicos."
+7,Direito Constitucional,6 + 7 + 8,Poder Executivo. | Poder Legislativo. | Poder Judiciário.
+8,Direito Administrativo,1 + 5.2 + 7 + 8.2 + 11,"Estado, governo e administração pública. | Princípios expressos e implícitos. | Serviços públicos. | Administração direta e indireta. | Licitações e contratos administrativos."
+9,Direito Administrativo,6,Responsabilidade civil do Estado.
+10,Direito Administrativo,9.1 + 9.4 + 12.1 + 12.2 + 13,"Controle administrativo. | Improbidade administrativa. | Legislação pertinente. | Disposições constitucionais aplicáveis. | Cargo, emprego e função pública."
+11,Direito Penal,5,Crimes contra o patrimônio.
+12,Direito Penal,10,Crimes de abuso de autoridade (Lei nº 13.869/2019).
+13,Direito Penal,6,Crimes contra a dignidade sexual.
+14,Direito Penal,7 + 14,Crimes contra a administração pública. | Crimes de trânsito (Lei nº 9.503/1997).
+15,Direito Penal,7,Crimes contra a administração pública.
+16,Direito Processual Penal,1,"Aplicação da lei processual no tempo, no espaço e em relação"
+17,Direito Processual Penal,2,Inquérito policial.
+18,Direito Processual Penal,2,Inquérito policial.
+19,Direito Processual Penal,3.1,Exame de corpo de delito e perícias em geral.
+20,Direito Processual Penal,5,Medidas cautelares diversas da prisão.
+21,Língua Portuguesa,1,Compreensão e interpretação de textos de gêneros variados.
+22,Língua Portuguesa,4.1,"Emprego de elementos de referenciação, substituição e repeti"
+23,Língua Portuguesa,5.5,Concordância verbal e nominal.
+24,Língua Portuguesa,4.1,"Emprego de elementos de referenciação, substituição e repeti"
+25,Língua Portuguesa,4.1,"Emprego de elementos de referenciação, substituição e repeti"
+26,Língua Portuguesa,6.3 + 5.4,Reorganização da estrutura de orações e de períodos do texto | Emprego dos sinais de pontuação.
+27,Língua Portuguesa,5.3,Relações de subordinação entre orações e entre termos da ora
+28,Língua Portuguesa,6.1,Significação das palavras.
+29,Língua Portuguesa,7.1,Aspectos gerais da redação oficial.
+30,Língua Portuguesa,7.2 + 7.4,Finalidade dos expedientes oficiais. | Adequação do formato do texto ao gênero.
+31,Língua Portuguesa,7.4,Adequação do formato do texto ao gênero.
+32,Língua Portuguesa,7.1 + 7.3,Aspectos gerais da redação oficial. | Adequação da linguagem ao tipo de documento.
+33,Informática,2.1.1,"a 2.1.7 Área de trabalho, formatação, listas e colunas, tabe"
+34,Informática,2.2.1,"a 2.2.6 Interface, fórmulas, funções, formatação, edição e c"
+35,Informática,3.1,"Internet, intranet, grupos de discussão, redes sociais, comp"
+36,Informática,2.3.1,"a 2.3.8 Interface, slides, objetos, listas, tabelas, leiaute"
+37,Informática,2.2.1,"a 2.2.6 Interface, fórmulas, funções, formatação, edição e c"
+38,Informática,3.1,"Internet, intranet, grupos de discussão, redes sociais, comp"
+39,Raciocínio Lógico,3.2,Regras de três simples e compostas.
+40,Raciocínio Lógico,14,Operações com conjuntos.
+41,Raciocínio Lógico,3.3,Porcentagens.
+42,Raciocínio Lógico,11.2,Tabelas-verdade.
+43,Raciocínio Lógico,11.1,Proposições simples e compostas.
+44,Raciocínio Lógico,11.3,Equivalências.
+45,Raciocínio Lógico,10,"Lógica de argumentação: analogias, inferências, deduções e c"
+46,Contabilidade Geral,1,"Conceitos, objetivos e finalidades da contabilidade."
+47,Contabilidade Geral,2,"Patrimônio: equação fundamental, situação líquida, represent"
+48,Contabilidade Geral,3,"Atos e fatos administrativos: fatos permutativos, modificati"
+49,Contabilidade Geral,4 + 5 + 6,"Contas: débitos, créditos e saldos. | Plano de contas. | Escrituração: lançamentos, livros, métodos, regime de compet"
+50,Contabilidade Geral,7,"Contabilização de operações diversas: juros, descontos, trib"
+51,Contabilidade Geral,8,Balancete de verificação.
+52,Contabilidade Geral,9 + 11,Balanço patrimonial. | Normas Brasileiras de Contabilidade.
+53,Contabilidade Geral,10,Demonstração do resultado do exercício.
+54,Estatística,1.3 + 1.5,Medidas de posição. | Assimetria.
+55,Estatística,1.1,Gráficos e diagramas.
+56,Estatística,2.2,Probabilidade condicional e independência.
+57,Estatística,2.2,Probabilidade condicional e independência.
+58,Estatística,3.1,"Amostragem aleatória simples, estratificada, sistemática e p"
+59,Estatística,3.1,"Amostragem aleatória simples, estratificada, sistemática e p"
+60,Estatística,3.2,Tamanho amostral.

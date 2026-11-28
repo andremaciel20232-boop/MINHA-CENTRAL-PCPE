@@ -1,0 +1,160 @@
+disc,num,topico,hist_cebraspe,hist_pct,hist_2024_em_diante,prova_2024,escore,estrela,peso,diagnostico
+legislacao_estadual,1,Constituição do Estado de Pernambuco (artigos 101 a 105-B).,0,0.0,0,1.0,0.125,,baixo,nao_estudado
+legislacao_estadual,2,Lei nº 6.425/1972 (Estatuto do Policial Civil).,10.0,52.6,2.0,1.0,0.3882,sim,alto,nao_estudado
+legislacao_estadual,3,Lei nº 6.123/1968 (Estatuto do Servidor de PE).,6.0,31.6,3.0,1.0,0.2829,sim,medio,nao_estudado
+legislacao_estadual,4,Lei Complementar nº 137/2008 (PCCV da PC-PE).,1.0,5.3,1.0,1.0,0.1513,,medio,nao_estudado
+legislacao_estadual,5,Lei Complementar nº 317/2015 (Delegado de Polícia).,2.0,10.5,1.0,0,0.0526,,baixo,nao_estudado
+constitucional,1.1,Princípios fundamentais.,3.0,1.9,3.0,0.25,0.051,,baixo,nao_estudado
+constitucional,1.2,"Poderes constituintes originário, derivado e decorrente.",6.0,3.8,6.0,0.25,0.0604,,medio,nao_estudado
+constitucional,2,Aplicabilidade das normas constitucionais.,1.0,0.6,1.0,0.25,0.0448,,baixo,nao_estudado
+constitucional,3,Direitos e garantias fundamentais.,51.0,31.9,51.0,0.25,0.201,sim,alto,nao_estudado
+constitucional,4.1,"Estado federal, União, estados, DF, municípios e territórios.",28.0,17.5,28.0,0.5,0.1708,sim,alto,nao_estudado
+constitucional,5.1,"Disposições gerais, servidores públicos.",13.0,8.1,13.0,0.5,0.124,sim,alto,nao_estudado
+constitucional,6,Poder Executivo.,5.0,3.1,5.0,0.33,0.0712,,medio,nao_estudado
+constitucional,7,Poder Legislativo.,18.0,11.2,18.0,0.33,0.1118,sim,alto,nao_estudado
+constitucional,8,Poder Judiciário.,14.0,8.8,14.0,0.33,0.0993,,medio,nao_estudado
+constitucional,9.1,Ministério Público.,9.0,5.6,9.0,0,0.0281,,baixo,nao_estudado
+constitucional,9.2,Advocacia pública.,7.0,4.4,7.0,0,0.0219,,baixo,nao_estudado
+constitucional,9.3,Defensoria Pública.,0,0.0,0,0,0.0,,,
+constitucional,10,Defesa do Estado e das instituições democráticas.,5.0,3.1,5.0,0,0.0156,,baixo,nao_estudado
+constitucional,11,Segurança pública na Constituição do Estado de Pernambuco.,0,0.0,0,0,0.0,,,
+administrativo,1,"Estado, governo e administração pública.",0,0.0,0,0.2,0.0333,,baixo,nao_estudado
+administrativo,2,Direito administrativo.,0,0.0,0,0,0.0,,,
+administrativo,3,Ato administrativo.,80.0,14.3,56.0,0,0.0717,sim,medio,nao_estudado
+administrativo,4.1,"Hierárquico, disciplinar, regulamentar e de polícia.",26.0,4.7,21.0,0,0.0233,,baixo,nao_estudado
+administrativo,4.2,Uso e abuso do poder.,0,0.0,0,0,0.0,,,
+administrativo,5.1,Conceito.,2.0,0.4,2.0,0,0.0018,,baixo,nao_estudado
+administrativo,5.2,Princípios expressos e implícitos.,29.0,5.2,19.0,0.2,0.0593,,medio,nao_estudado
+administrativo,6,Responsabilidade civil do Estado.,44.0,7.9,30.0,1.0,0.2061,sim,alto,nao_estudado
+administrativo,7,Serviços públicos.,58.0,10.4,39.0,0.2,0.0853,sim,alto,nao_estudado
+administrativo,8.1,"Centralização, descentralização, concentração e desconcentração.",10.0,1.8,7.0,0,0.009,,baixo,nao_estudado
+administrativo,8.2,Administração direta e indireta.,54.0,9.7,41.0,0.2,0.0817,sim,alto,nao_estudado
+administrativo,9.1,Controle administrativo.,24.0,4.3,17.0,0.2,0.0548,,medio,nao_estudado
+administrativo,9.2,Controle judicial.,0,0.0,0,0,0.0,,,
+administrativo,9.3,Controle legislativo.,0,0.0,0,0,0.0,,,
+administrativo,9.4,Improbidade administrativa.,0,0.0,0,0.2,0.0333,,baixo,nao_estudado
+administrativo,10,Processo administrativo.,29.0,5.2,19.0,0,0.026,,baixo,nao_estudado
+administrativo,11,Licitações e contratos administrativos.,172.0,30.8,124.0,0.2,0.1875,sim,alto,nao_estudado
+administrativo,12.1,Legislação pertinente.,19.0,3.4,9.0,0.2,0.0504,,medio,nao_estudado
+administrativo,12.2,Disposições constitucionais aplicáveis.,11.0,2.0,7.0,0.2,0.0432,,medio,nao_estudado
+administrativo,13,"Cargo, emprego e função pública.",0,0.0,0,0.2,0.0333,,baixo,nao_estudado
+penal,1,Princípios básicos.,5.0,3.5,2.0,0,0.0176,,baixo,nao_estudado
+penal,2,Crime e contravenção penal.,4.0,2.8,0,0,0.0141,,baixo,nao_estudado
+penal,3.1,Lei penal no tempo e no espaço.,1.0,0.7,1.0,0,0.0035,,baixo,nao_estudado
+penal,3.2,Tempo e lugar do crime.,0,0.0,0,0,0.0,,,
+penal,3.3,"Lei penal excepcional, especial e temporária.",0,0.0,0,0,0.0,,,
+penal,3.4,Territorialidade e extraterritorialidade.,5.0,3.5,2.0,0,0.0176,,baixo,nao_estudado
+penal,3.5,Contagem de prazo.,0,0.0,0,0,0.0,,,
+penal,3.6,Irretroatividade da lei penal.,0,0.0,0,0,0.0,,,
+penal,4,Crimes contra a pessoa.,14.0,9.9,2.0,0,0.0493,,medio,nao_estudado
+penal,5,Crimes contra o patrimônio.,20.0,14.1,4.0,1.0,0.1704,sim,alto,nao_estudado
+penal,6,Crimes contra a dignidade sexual.,10.0,7.0,3.0,1.0,0.1352,sim,alto,nao_estudado
+penal,7,Crimes contra a administração pública.,17.0,12.0,3.0,1.5,0.2099,sim,alto,nao_estudado
+penal,8,Crimes hediondos (Lei nº 8.072/1990).,2.0,1.4,1.0,0,0.007,,baixo,nao_estudado
+penal,9,Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989).,3.0,2.1,1.0,0,0.0106,,baixo,nao_estudado
+penal,10,Crimes de abuso de autoridade (Lei nº 13.869/2019).,8.0,5.6,3.0,1.0,0.1282,sim,alto,nao_estudado
+penal,11,Crimes de tortura (Lei nº 9.455/1997).,2.0,1.4,0,0,0.007,,baixo,nao_estudado
+penal,12,Estatuto da Criança e do Adolescente (Lei nº 8.069/1990).,2.0,1.4,1.0,0,0.007,,baixo,nao_estudado
+penal,13,Organizações criminosas (Lei nº 12.850/2013).,13.0,9.2,0,0,0.0458,,medio,nao_estudado
+penal,14,Crimes de trânsito (Lei nº 9.503/1997).,3.0,2.1,2.0,0.5,0.0606,,alto,nao_estudado
+penal,15,Violência doméstica contra a mulher (Lei nº 11.340/2006).,6.0,4.2,1.0,0,0.0211,,baixo,nao_estudado
+penal,16,Lei de drogas (Lei nº 11.343/2006).,11.0,7.7,2.0,0,0.0387,,medio,nao_estudado
+penal,17,Violência doméstica contra a criança e o adolescente (Lei nº 14.344/2022).,2.0,1.4,2.0,0,0.007,,baixo,nao_estudado
+penal,18,Crimes ambientais (Lei nº 9.605/1998).,8.0,5.6,3.0,0,0.0282,,baixo,nao_estudado
+penal,19,Estatuto do Desarmamento (Lei nº 10.826/2003).,6.0,4.2,0,0,0.0211,,baixo,nao_estudado
+penal,20,Estatuto da Juventude (Lei nº 12.852/2013).,0,0.0,0,0,0.0,,,
+penal,21,Disposições constitucionais aplicáveis ao direito penal.,0,0.0,0,0,0.0,,,
+processual_penal,1,"Aplicação da lei processual no tempo, no espaço e em relação às pessoas.",9.0,4.8,2.0,1.0,0.1239,,alto,nao_estudado
+processual_penal,2,Inquérito policial.,60.0,31.9,13.0,2.0,0.3596,sim,alto,nao_estudado
+processual_penal,3.1,Exame de corpo de delito e perícias em geral.,15.0,8.0,2.0,1.0,0.1399,sim,alto,nao_estudado
+processual_penal,3.2,Interrogatório do acusado.,1.0,0.5,0,0,0.0027,,baixo,nao_estudado
+processual_penal,3.3,Confissão do ofendido.,2.0,1.1,2.0,0,0.0053,,baixo,nao_estudado
+processual_penal,3.4,Testemunhas.,5.0,2.7,0,0,0.0133,,baixo,nao_estudado
+processual_penal,3.5,Reconhecimento de pessoas e coisas.,1.0,0.5,1.0,0,0.0027,,baixo,nao_estudado
+processual_penal,3.6,Acareação.,1.0,0.5,0,0,0.0027,,baixo,nao_estudado
+processual_penal,3.7,Documentos.,0,0.0,0,0,0.0,,,
+processual_penal,3.8,Indícios.,1.0,0.5,0,0,0.0027,,baixo,nao_estudado
+processual_penal,3.9,Busca e apreensão.,7.0,3.7,1.0,0,0.0186,,baixo,nao_estudado
+processual_penal,4,Prisão e liberdade provisória.,54.0,28.7,10.0,0,0.1436,sim,alto,nao_estudado
+processual_penal,5,Medidas cautelares diversas da prisão.,2.0,1.1,0,1.0,0.1053,,alto,nao_estudado
+processual_penal,6,Lei nº 7.960/1989 (prisão temporária).,7.0,3.7,1.0,0,0.0186,,baixo,nao_estudado
+processual_penal,7,Juizados especiais criminais (Lei nº 9.099/1995).,22.0,11.7,5.0,0,0.0585,,medio,nao_estudado
+processual_penal,8,Investigação criminal (Lei nº 12.830/2013).,1.0,0.5,0,0,0.0027,,baixo,nao_estudado
+processual_penal,9,Disposições constitucionais aplicáveis ao direito processual penal.,0,0.0,0,0,0.0,,,
+portugues,1,Compreensão e interpretação de textos de gêneros variados.,200.0,23.7,38.0,1.0,0.16,sim,alto,nao_estudado
+portugues,2,Reconhecimento de tipos e gêneros textuais.,51.0,6.0,18.0,0,0.0302,,baixo,nao_estudado
+portugues,3,Domínio da ortografia oficial.,18.0,2.1,6.0,0,0.0107,,baixo,nao_estudado
+portugues,4.1,"Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual.",139.0,16.4,66.0,3.0,0.2072,sim,alto,nao_estudado
+portugues,4.2,Emprego de tempos e modos verbais.,27.0,3.2,11.0,0,0.016,,baixo,nao_estudado
+portugues,5.1,Emprego das classes de palavras.,24.0,2.8,13.0,0,0.0142,,baixo,nao_estudado
+portugues,5.2,Relações de coordenação entre orações e entre termos da oração.,3.0,0.4,2.0,0,0.0018,,baixo,nao_estudado
+portugues,5.3,Relações de subordinação entre orações e entre termos da oração.,23.0,2.7,17.0,1.0,0.0553,,medio,nao_estudado
+portugues,5.4,Emprego dos sinais de pontuação.,66.0,7.8,33.0,0.5,0.0599,,medio,nao_estudado
+portugues,5.5,Concordância verbal e nominal.,38.0,4.5,19.0,1.0,0.0642,,medio,nao_estudado
+portugues,5.6,Regência verbal e nominal.,17.0,2.0,9.0,0,0.0101,,baixo,nao_estudado
+portugues,5.7,Emprego do sinal indicativo de crase.,11.0,1.3,8.0,0,0.0065,,baixo,nao_estudado
+portugues,5.8,Colocação dos pronomes átonos.,1.0,0.1,0,0,0.0006,,baixo,nao_estudado
+portugues,6.1,Significação das palavras.,39.0,4.6,15.0,1.0,0.0647,sim,medio,nao_estudado
+portugues,6.2,Substituição de palavras ou de trechos de texto.,165.0,19.5,75.0,0,0.0976,sim,alto,nao_estudado
+portugues,6.3,Reorganização da estrutura de orações e de períodos do texto.,0,0.0,0,0.5,0.0208,,baixo,nao_estudado
+portugues,6.4,Reescrita de textos de diferentes gêneros e níveis de formalidade.,0,0.0,0,0,0.0,,,
+portugues,7.1,Aspectos gerais da redação oficial.,23.0,2.7,11.0,1.5,0.0761,sim,alto,nao_estudado
+portugues,7.2,Finalidade dos expedientes oficiais.,0,0.0,0,0.5,0.0208,,baixo,nao_estudado
+portugues,7.3,Adequação da linguagem ao tipo de documento.,0,0.0,0,0.5,0.0208,,baixo,nao_estudado
+portugues,7.4,Adequação do formato do texto ao gênero.,0,0.0,0,1.5,0.0625,,medio,nao_estudado
+informatica,1.1,"Fundamentos do Windows: janelas, menus, barra de tarefas, área de trabalho.",27.0,19.3,5.0,0,0.0964,,medio,nao_estudado
+informatica,1.2,Pastas e arquivos.,0,0.0,0,0,0.0,,,
+informatica,1.3,"Configurações básicas do Windows: resolução da tela, cores, fontes, impressoras, aparência, segundo plano, protetor de tela.",0,0.0,0,0,0.0,,,
+informatica,1.4,Windows Explorer.,0,0.0,0,0,0.0,,,
+informatica,2.1.1,"a 2.1.7 Área de trabalho, formatação, listas e colunas, tabelas, estilos, cabeçalhos e configuração de página.",22.0,15.7,6.0,1.0,0.1619,sim,alto,nao_estudado
+informatica,2.2.1,"a 2.2.6 Interface, fórmulas, funções, formatação, edição e classificação.",24.0,17.1,16.0,2.0,0.2524,sim,alto,nao_estudado
+informatica,2.2.7,Gráficos.,0,0.0,0,0,0.0,,,
+informatica,2.3.1,"a 2.3.8 Interface, slides, objetos, listas, tabelas, leiaute, slide mestre e animações.",3.0,2.1,2.0,1.0,0.094,,medio,nao_estudado
+informatica,2.3.9,Integração com Word e Excel.,0,0.0,0,0,0.0,,,
+informatica,3.1,"Internet, intranet, grupos de discussão, redes sociais, computação na nuvem, navegadores, deep web e dark web.",19.0,13.6,5.0,2.0,0.2345,sim,alto,nao_estudado
+informatica,3.2,"Correio eletrônico: endereços, utilização de recursos típicos.",0,0.0,0,0,0.0,,,
+informatica,3.3,Navegadores e sítios de busca.,13.0,9.3,2.0,0,0.0464,,baixo,nao_estudado
+informatica,3.4,"Segurança: acessos, programas maliciosos, antivírus e criptografia.",26.0,18.6,7.0,0,0.0929,,medio,nao_estudado
+informatica,3.5,Backup e armazenamento de dados na nuvem.,6.0,4.3,3.0,0,0.0214,,baixo,nao_estudado
+raciocinio,1,"Conjuntos numéricos: inteiros, racionais e reais.",12.0,4.1,4.0,0,0.0207,,baixo,nao_estudado
+raciocinio,2,Sistema legal de medidas.,5.0,1.7,3.0,0,0.0086,,baixo,nao_estudado
+raciocinio,3.1,Divisão proporcional.,9.0,3.1,6.0,0,0.0155,,baixo,nao_estudado
+raciocinio,3.2,Regras de três simples e compostas.,16.0,5.5,14.0,1.0,0.099,sim,alto,nao_estudado
+raciocinio,3.3,Porcentagens.,22.0,7.6,10.0,1.0,0.1094,sim,alto,nao_estudado
+raciocinio,4,Equações e inequações de 1º e 2º graus.,16.0,5.5,7.0,0,0.0276,,baixo,nao_estudado
+raciocinio,5,Sistemas lineares.,5.0,1.7,4.0,0,0.0086,,baixo,nao_estudado
+raciocinio,6,Funções e gráficos.,27.0,9.3,12.0,0,0.0466,,medio,nao_estudado
+raciocinio,7,Princípios de contagem.,41.0,14.1,20.0,0,0.0707,,medio,nao_estudado
+raciocinio,8,Progressões aritméticas e geométricas.,13.0,4.5,6.0,0,0.0224,,baixo,nao_estudado
+raciocinio,9,Compreensão de estruturas lógicas.,0,0.0,0,0,0.0,,,
+raciocinio,10,"Lógica de argumentação: analogias, inferências, deduções e conclusões.",3.0,1.0,3.0,1.0,0.0766,,alto,nao_estudado
+raciocinio,11.1,Proposições simples e compostas.,9.0,3.1,1.0,1.0,0.0869,,alto,nao_estudado
+raciocinio,11.2,Tabelas-verdade.,45.0,15.5,19.0,1.0,0.149,sim,alto,nao_estudado
+raciocinio,11.3,Equivalências.,35.0,12.1,16.0,1.0,0.1318,sim,alto,nao_estudado
+raciocinio,11.4,Leis de De Morgan.,0,0.0,0,0,0.0,,,
+raciocinio,11.5,Diagramas lógicos.,6.0,2.1,2.0,0,0.0103,,baixo,nao_estudado
+raciocinio,12,Lógica de primeira ordem.,3.0,1.0,2.0,0,0.0052,,baixo,nao_estudado
+raciocinio,13,Princípios de contagem e probabilidade.,0,0.0,0,0,0.0,,,
+raciocinio,14,Operações com conjuntos.,23.0,7.9,11.0,1.0,0.1111,sim,alto,nao_estudado
+raciocinio,15,"Raciocínio lógico envolvendo problemas aritméticos, geométricos e matriciais.",0,0.0,0,0,0.0,,,
+contabilidade,1,"Conceitos, objetivos e finalidades da contabilidade.",7.0,4.9,4.0,1.0,0.087,,medio,nao_estudado
+contabilidade,2,"Patrimônio: equação fundamental, situação líquida, representação gráfica.",7.0,4.9,4.0,1.0,0.087,,medio,nao_estudado
+contabilidade,3,"Atos e fatos administrativos: fatos permutativos, modificativos e mistos.",9.0,6.3,5.0,1.0,0.094,sim,medio,nao_estudado
+contabilidade,4,"Contas: débitos, créditos e saldos.",0,0.0,0,0.33,0.0208,,baixo,nao_estudado
+contabilidade,5,Plano de contas.,4.0,2.8,3.0,0.33,0.0348,,baixo,nao_estudado
+contabilidade,6,"Escrituração: lançamentos, livros, métodos, regime de competência e de caixa.",20.0,14.0,13.0,0.33,0.0908,,medio,nao_estudado
+contabilidade,7,"Contabilização de operações diversas: juros, descontos, tributos, aluguéis, variação monetária/cambial, folha, compras, vendas, provisões, depreciações e baixa de bens.",27.0,18.9,17.0,1.0,0.1569,sim,alto,nao_estudado
+contabilidade,8,Balancete de verificação.,3.0,2.1,2.0,1.0,0.073,,medio,nao_estudado
+contabilidade,9,Balanço patrimonial.,26.0,18.2,18.0,0.5,0.1222,sim,medio,nao_estudado
+contabilidade,10,Demonstração do resultado do exercício.,13.0,9.1,9.0,1.0,0.108,sim,medio,nao_estudado
+contabilidade,11,Normas Brasileiras de Contabilidade.,27.0,18.9,17.0,0.5,0.1257,sim,medio,nao_estudado
+estatistica,1.1,Gráficos e diagramas.,0,,0,1.0,0.1429,sim,medio,nao_estudado
+estatistica,1.2,Tabelas.,0,,0,0,0.0,,,
+estatistica,1.3,Medidas de posição.,0,,0,0.5,0.0714,,baixo,nao_estudado
+estatistica,1.4,Medidas de dispersão.,0,,0,0,0.0,,,
+estatistica,1.5,Assimetria.,0,,0,0.5,0.0714,,baixo,nao_estudado
+estatistica,1.6,Curtose.,0,,0,0,0.0,,,
+estatistica,2.1,Definições básicas e axiomas.,0,,0,0,0.0,,,
+estatistica,2.2,Probabilidade condicional e independência.,0,,0,2.0,0.2857,sim,alto,nao_estudado
+estatistica,3.1,"Amostragem aleatória simples, estratificada, sistemática e por conglomerados.",0,,0,2.0,0.2857,sim,alto,nao_estudado
+estatistica,3.2,Tamanho amostral.,0,,0,1.0,0.1429,,medio,nao_estudado

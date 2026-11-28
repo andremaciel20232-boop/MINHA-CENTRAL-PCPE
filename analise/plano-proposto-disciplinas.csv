@@ -1,0 +1,11 @@
+disc,nome,questoes_prova_2024,pct_prova,peso_disciplina,hist_cebraspe_total,hist_mapeado,hist_anos,folhas_edital,folhas_com_estrela
+legislacao_estadual,Legislação Estadual,4,6.7,medio,19,19,2010:1 2016:10 2022:1 2024:7,5,2
+constitucional,Direito Constitucional,3,5.0,baixo,160,160,2025:62 2026:98,14,4
+administrativo,Direito Administrativo,3,5.0,baixo,560,558,2023:169 2024:114 2025:95 2026:182,20,5
+penal,Direito Penal,5,8.3,medio,144,142,2022:111 2024:23 2025:10,26,4
+processual_penal,Direito Processual Penal,5,8.3,medio,200,188,2020:4 2021:9 2022:106 2023:39 2024:20 2025:12 2026:10,17,3
+portugues,Língua Portuguesa,12,20.0,alto,845,845,2020:38 2021:155 2022:166 2023:145 2024:143 2025:72 2026:126,21,5
+informatica,Informática,6,10.0,medio,140,140,2022:75 2023:19 2024:27 2025:8 2026:11,14,3
+raciocinio,Raciocínio Lógico,7,11.7,alto,292,290,2021:25 2022:68 2023:57 2024:65 2025:23 2026:54,21,5
+contabilidade,Contabilidade Geral,8,13.3,alto,143,143,2022:38 2023:13 2024:33 2025:24 2026:35,11,5
+estatistica,Estatística,7,11.7,alto,0,0,,10,3

@@ -1,0 +1,599 @@
+{
+ "versao": 1,
+ "garantir": false,
+ "pesoDisc": {
+  "legislacao_estadual": "medio",
+  "constitucional": "baixo",
+  "administrativo": "baixo",
+  "penal": "medio",
+  "processual_penal": "medio",
+  "portugues": "alto",
+  "informatica": "medio",
+  "raciocinio": "alto",
+  "contabilidade": "alto",
+  "estatistica": "alto"
+ },
+ "itens": {
+  "legislacao_estadual": {
+   "1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "4": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "constitucional": {
+   "1.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "1.2": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "4.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "5.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "8": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "9.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "9.2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "10": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "administrativo": {
+   "1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "4.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.2": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "8.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "8.2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "9.1": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "9.4": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "10": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "11": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "12.1": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "12.2": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "13": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "penal": {
+   "1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.4": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "4": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "5": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "8": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "9": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "10": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "11": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "12": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "13": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "14": {
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "15": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "16": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "17": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "18": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "19": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "processual_penal": {
+   "1": {
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.4": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.6": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.8": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.9": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "4": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "5": {
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "8": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "portugues": {
+   "1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "4.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "4.2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.3": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "5.4": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "5.5": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "5.6": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.7": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5.8": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "6.1": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "6.2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "6.3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "7.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "7.2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "7.3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "7.4": {
+    "p": "medio",
+    "d": "nao_estudado"
+   }
+  },
+  "informatica": {
+   "1.1": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "2.1.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "2.2.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "2.3.1": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "3.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.4": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "3.5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   }
+  },
+  "raciocinio": {
+   "1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.1": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "3.2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.3": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "4": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "8": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "10": {
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "11.1": {
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "11.2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "11.3": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "11.5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "12": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "14": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   }
+  },
+  "contabilidade": {
+   "1": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "2": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "3": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "4": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "6": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "7": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "8": {
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "9": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "10": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "11": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   }
+  },
+  "estatistica": {
+   "1.1": {
+    "e": true,
+    "p": "medio",
+    "d": "nao_estudado"
+   },
+   "1.3": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "1.5": {
+    "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "2.2": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.1": {
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "3.2": {
+    "p": "medio",
+    "d": "nao_estudado"
+   }
+  }
+ },
+ "metas": "definir depois dos 2 ou 3 primeiros simulados",
+ "horasSemana": "definir depois dos 2 ou 3 primeiros simulados"
+}
