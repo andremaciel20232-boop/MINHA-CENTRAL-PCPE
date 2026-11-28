@@ -59,7 +59,14 @@ ok(!/ser avisada|estiver pronta/.test(html), 'textos do app sem formas no femini
 
 // 5d. Nada específico de outra central veio junto com as melhorias; os dados do plano começam vazios
 ok(!/PLANO_V1|QUESTOES_PADRAO|penal_militar|legislacao_pe\b|Espanhol|Química|Biologia|\bBloco I{1,3}\b/.test(html), 'sem dados nem nomes específicos de outra central (PLANO_V1, QUESTOES_PADRAO, blocos I a III, disciplinas dela)');
-ok(/let PLANO_PCPE = null;/.test(html) && /let SIM_META = \{\};/.test(html), 'PLANO_PCPE e SIM_META começam vazios (aguardam os arquivos)');
+const mp = html.match(/let PLANO_PCPE = (\{.*?\});\n/); const PL = mp ? JSON.parse(mp[1]) : null;
+ok(PL && Object.keys(PL.pesoDisc).length === 10 && Object.keys(PL.itens).length === 10, 'PLANO_PCPE carregado com as 10 disciplinas');
+const folhasEd = {}; { const cab = { 'NOÇÕES DE DIREITO – LEGISLAÇÃO ESTADUAL': 'legislacao_estadual', 'NOÇÕES DE DIREITO CONSTITUCIONAL': 'constitucional', 'NOÇÕES DE DIREITO ADMINISTRATIVO': 'administrativo', 'NOÇÕES DE DIREITO PENAL': 'penal', 'NOÇÕES DE DIREITO PROCESSUAL PENAL': 'processual_penal', 'LÍNGUA PORTUGUESA': 'portugues', 'INFORMÁTICA': 'informatica', 'RACIOCÍNIO LÓGICO': 'raciocinio', 'CONTABILIDADE GERAL': 'contabilidade', 'ESTATÍSTICA': 'estatistica' }; let at = null; const nums = {};
+  txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => { if (cab[l]) { at = cab[l]; nums[at] = []; return; } nums[at].push(l.match(/^(\d+(?:\.\d+)*)/)[1]); });
+  Object.entries(nums).forEach(([d, ns]) => { folhasEd[d] = new Set(ns.filter(n => !ns.some(o => o !== n && o.startsWith(n + '.')))); }); }
+const orfaos = PL ? Object.entries(PL.itens).flatMap(([d, it]) => Object.keys(it).filter(n => !folhasEd[d].has(n)).map(n => d + ' ' + n)) : ['sem plano'];
+ok(orfaos.length === 0, 'todo item do PLANO_PCPE existe como folha do edital', orfaos.join(', '));
+ok(/let SIM_META = \{\};/.test(html), 'SIM_META vazio (metas só depois dos primeiros simulados)');
 ok(!/alertaEliminacao|calcularEliminacao|renderizarAlertaEliminacao/.test(html), 'sem alerta de eliminação');
 ok(/const SIM_MIN = 2;/.test(html) && /function confirmarMarcaPlano/.test(html) && /function adequarCicloAoSimulado/.test(html), 'trava branda, card Depois do simulado (mínimo de 2 simulados) e Adequar ciclo presentes');
 

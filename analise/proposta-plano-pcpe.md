@@ -5,7 +5,7 @@
 ## Regras (todas ajustáveis)
 
 1. **Peso por disciplina:** só pela prova de 2024. **Alto** com 7 ou mais questões, **médio** com 4 a 6, **baixo** com 3 ou menos.
-2. **Histórico da disciplina:** onde existe o segmento policial (Constitucional, Estatística e Contabilidade), vale **60% geral + 40% policial**; nas demais, só o geral.
+2. **Histórico da disciplina:** onde existe o segmento policial (Constitucional, Penal, Estatística e Contabilidade), vale **60% geral + 40% policial**; nas demais, só o geral.
 3. **Escore do tópico** = 50% da fatia no histórico + 50% da fatia na prova de 2024.
 4. **Estrela:** os tópicos de maior escore que, somados, cobrem 60% do escore da disciplina.
 5. **Peso do tópico:** **alto** com escore de pelo menos 1,5 vez a fatia uniforme (1 ÷ nº de tópicos); **médio** a partir de 0,75 vez; **baixo** abaixo disso. Sem evidência, sem marca.
@@ -91,32 +91,33 @@ Sem evidência (sem marca): 2; 4.2; 9.2; 9.3.
 
 ### Direito Penal · peso Médio
 
-20 de 26 tópicos com evidência; 4 com estrela. Fonte do histórico: cadernos.
+21 de 26 tópicos com evidência; 4 com estrela. Fonte do histórico: cadernos.
 
 | Item | Tópico | ★ | Peso | Geral | Policial | 2024 |
 |---|---|:-:|---|--:|--:|--:|
-| 7 | Crimes contra a administração pública. | ★ | Alto | 17.0 | — | 1.5 |
-| 5 | Crimes contra o patrimônio. | ★ | Alto | 20.0 | — | 1.0 |
-| 6 | Crimes contra a dignidade sexual. | ★ | Alto | 10.0 | — | 1.0 |
-| 10 | Crimes de abuso de autoridade (Lei nº 13.869/2019). | ★ | Alto | 8.0 | — | 1.0 |
-| 14 | Crimes de trânsito (Lei nº 9.503/1997). |  | Alto | 3.0 | — | 0.5 |
-| 4 | Crimes contra a pessoa. |  | Médio | 14.0 | — | 0 |
-| 13 | Organizações criminosas (Lei nº 12.850/2013). |  | Médio | 13.0 | — | 0 |
-| 16 | Lei de drogas (Lei nº 11.343/2006). |  | Médio | 11.0 | — | 0 |
-| 18 | Crimes ambientais (Lei nº 9.605/1998). |  | Baixo | 8.0 | — | 0 |
-| 15 | Violência doméstica contra a mulher (Lei nº 11.340/2006). |  | Baixo | 6.0 | — | 0 |
-| 19 | Estatuto do Desarmamento (Lei nº 10.826/2003). |  | Baixo | 6.0 | — | 0 |
-| 1 | Princípios básicos. |  | Baixo | 5.0 | — | 0 |
-| 3.4 | Territorialidade e extraterritorialidade. |  | Baixo | 5.0 | — | 0 |
-| 2 | Crime e contravenção penal. |  | Baixo | 4.0 | — | 0 |
-| 9 | Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989 |  | Baixo | 3.0 | — | 0 |
-| 8 | Crimes hediondos (Lei nº 8.072/1990). |  | Baixo | 2.0 | — | 0 |
-| 11 | Crimes de tortura (Lei nº 9.455/1997). |  | Baixo | 2.0 | — | 0 |
-| 12 | Estatuto da Criança e do Adolescente (Lei nº 8.069/1990). |  | Baixo | 2.0 | — | 0 |
-| 17 | Violência doméstica contra a criança e o adolescente (Lei nº 14.344/20 |  | Baixo | 2.0 | — | 0 |
-| 3.1 | Lei penal no tempo e no espaço. |  | Baixo | 1.0 | — | 0 |
+| 7 | Crimes contra a administração pública. | ★ | Alto | 17.0 | 21.0 | 1.5 |
+| 5 | Crimes contra o patrimônio. | ★ | Alto | 20.0 | 31.0 | 1.0 |
+| 6 | Crimes contra a dignidade sexual. | ★ | Alto | 10.0 | 11.0 | 1.0 |
+| 10 | Crimes de abuso de autoridade (Lei nº 13.869/2019). | ★ | Alto | 8.0 | 8.0 | 1.0 |
+| 14 | Crimes de trânsito (Lei nº 9.503/1997). |  | Alto | 3.0 | 4.0 | 0.5 |
+| 4 | Crimes contra a pessoa. |  | Médio | 14.0 | 15.0 | 0 |
+| 13 | Organizações criminosas (Lei nº 12.850/2013). |  | Médio | 13.0 | 15.0 | 0 |
+| 16 | Lei de drogas (Lei nº 11.343/2006). |  | Médio | 11.0 | 15.0 | 0 |
+| 18 | Crimes ambientais (Lei nº 9.605/1998). |  | Baixo | 8.0 | 11.0 | 0 |
+| 15 | Violência doméstica contra a mulher (Lei nº 11.340/2006). |  | Baixo | 6.0 | 8.0 | 0 |
+| 1 | Princípios básicos. |  | Baixo | 5.0 | 9.0 | 0 |
+| 19 | Estatuto do Desarmamento (Lei nº 10.826/2003). |  | Baixo | 6.0 | 7.0 | 0 |
+| 3.4 | Territorialidade e extraterritorialidade. |  | Baixo | 5.0 | 6.0 | 0 |
+| 2 | Crime e contravenção penal. |  | Baixo | 4.0 | 7.0 | 0 |
+| 9 | Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989 |  | Baixo | 3.0 | 3.0 | 0 |
+| 8 | Crimes hediondos (Lei nº 8.072/1990). |  | Baixo | 2.0 | 3.0 | 0 |
+| 11 | Crimes de tortura (Lei nº 9.455/1997). |  | Baixo | 2.0 | 3.0 | 0 |
+| 12 | Estatuto da Criança e do Adolescente (Lei nº 8.069/1990). |  | Baixo | 2.0 | 2.0 | 0 |
+| 17 | Violência doméstica contra a criança e o adolescente (Lei nº 14.344/20 |  | Baixo | 2.0 | 2.0 | 0 |
+| 3.1 | Lei penal no tempo e no espaço. |  | Baixo | 1.0 | 3.0 | 0 |
+| 20 | Estatuto da Juventude (Lei nº 12.852/2013). |  | Baixo | 0 | 1.0 | 0 |
 
-Sem evidência (sem marca): 3.2; 3.3; 3.5; 3.6; 20; 21.
+Sem evidência (sem marca): 3.2; 3.3; 3.5; 3.6; 21.
 
 ### Direito Processual Penal · peso Médio
 
@@ -151,10 +152,10 @@ Sem evidência (sem marca): 3.7; 9.
 | 1 | Compreensão e interpretação de textos de gêneros variados. | ★ | Alto | 302.0 | — | 1.0 |
 | 4.1 | Emprego de elementos de referenciação, substituição e repetição, de co | ★ | Alto | 142.0 | — | 3.0 |
 | 6.2 | Substituição de palavras ou de trechos de texto. | ★ | Alto | 165.0 | — | 0 |
-| 7.1 | Aspectos gerais da redação oficial. | ★ | Alto | 29.0 | — | 1.5 |
+| 7.1 | Aspectos gerais da redação oficial. | ★ | Alto | 23.0 | — | 1.5 |
 | 7.4 | Adequação do formato do texto ao gênero. | ★ | Médio | 0 | — | 1.5 |
 | 6.1 | Significação das palavras. |  | Médio | 39.0 | — | 1.0 |
-| 5.5 | Concordância verbal e nominal. |  | Médio | 35.0 | — | 1.0 |
+| 5.5 | Concordância verbal e nominal. |  | Médio | 38.0 | — | 1.0 |
 | 5.4 | Emprego dos sinais de pontuação. |  | Médio | 66.0 | — | 0.5 |
 | 5.3 | Relações de subordinação entre orações e entre termos da oração. |  | Médio | 23.0 | — | 1.0 |
 | 2 | Reconhecimento de tipos e gêneros textuais. |  | Baixo | 51.0 | — | 0 |
@@ -163,9 +164,9 @@ Sem evidência (sem marca): 3.7; 9.
 | 7.3 | Adequação da linguagem ao tipo de documento. |  | Baixo | 0 | — | 0.5 |
 | 4.2 | Emprego de tempos e modos verbais. |  | Baixo | 27.0 | — | 0 |
 | 5.1 | Emprego das classes de palavras. |  | Baixo | 24.0 | — | 0 |
+| 3 | Domínio da ortografia oficial. |  | Baixo | 18.0 | — | 0 |
 | 5.6 | Regência verbal e nominal. |  | Baixo | 17.0 | — | 0 |
 | 5.7 | Emprego do sinal indicativo de crase. |  | Baixo | 11.0 | — | 0 |
-| 3 | Domínio da ortografia oficial. |  | Baixo | 5.0 | — | 0 |
 | 5.2 | Relações de coordenação entre orações e entre termos da oração. |  | Baixo | 3.0 | — | 0 |
 | 5.8 | Colocação dos pronomes átonos. |  | Baixo | 1.0 | — | 0 |
 
@@ -251,9 +252,9 @@ Sem evidência (sem marca): 1.2; 1.6.
 
 ## Limites
 
-- **Direito Penal:** falta a planilha policial de 2016 a 2019; o histórico é só dos cadernos (111 de 144 questões são de 2022).
+- **Direito Penal:** o geral vem dos cadernos (111 de 144 questões são de 2022); o policial, da planilha de 2017 a 2026.
 - **Legislação Estadual:** 19 questões da Cebraspe; a prova de 2024 manda.
-- **Planilhas:** tratadas como já filtradas para a Cebraspe (suposição a confirmar).
+- **Planilhas:** confirmadas pelo Felipe como só da Cebraspe.
 - **Português:** o item 7.4 só aparece pela prova; Redação oficial é 33% da prova de 2024 contra poucos pontos percentuais no banco.
 - Assuntos sem item no edital e "Teoria geral da prova" (item pai) estão em `historico-cebraspe-nao-mapeado.csv`.
 

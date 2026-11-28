@@ -227,7 +227,7 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
 
   // ============ Plano estratégico dormente + trava branda ============
   page = await novaPagina();
-  ok(await page.evaluate(() => document.getElementById('cron-btn-plano').hidden && (abrirModalPlano(), document.getElementById('modal-plano').classList.contains('hidden'))), 'Plano estratégico: botão escondido e inofensivo enquanto não há dados');
+  ok(await page.evaluate(() => { window.__plano = PLANO_PCPE; PLANO_PCPE = null; renderizarBotaoPlano(); return document.getElementById('cron-btn-plano').hidden && (abrirModalPlano(), document.getElementById('modal-plano').classList.contains('hidden')); }), 'Plano estratégico: sem PLANO_PCPE o botão fica escondido e inofensivo');
   // sem plano aplicado: nenhuma pergunta ao mudar estrela ou peso
   page.dialogos.length = 0;
   await page.evaluate(() => { alternarEstrela('penal', 't_0'); ciclarPeso('penal', 't_0'); });
@@ -272,6 +272,25 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
   const des = await page.evaluate(() => { const b = getNodeRef('penal', 't_1').node, c = getNodeRef('portugues', 't_0').node; return { b: [b.estrela, b.peso, b.diagnostico], c: [c.estrela, c.peso, c.diagnostico], pd: [planoAtual().questoes.penal.p, planoAtual().questoes.portugues.p], horas: planoAtual().horasSemana.join(), sim: simulados.length, aplicado: !!planoAplicado }; });
   ok(des.b.join() === 'sim,baixo,' && des.c.join() === ',,' && des.pd.join() === ',' && des.horas === '0,3,3,3,3,3,3' && des.sim === 0 && !des.aplicado, 'Plano estratégico: Desfazer devolve tudo ao que era', JSON.stringify(des));
   ok(page.erros.length === 0, 'Plano estratégico: sem erros de JavaScript', page.erros.join('|'));
+  await page.close();
+
+
+  // ============ PLANO_PCPE real (proposta aprovada): aplicar e desfazer ============
+  page = await novaPagina();
+  ok(await page.evaluate(() => !document.getElementById('cron-btn-plano').hidden && Object.keys(PLANO_PCPE.pesoDisc).length === 10), 'PLANO_PCPE real: botão Plano estratégico visível e 10 pesos de disciplina');
+  const esperado = await page.evaluate(() => { const it = PLANO_PCPE.itens; let e = 0, p = 0, d = 0, n = 0; Object.values(it).forEach(o => Object.values(o).forEach(m => { n++; if (m.e) e++; if (m.p) p++; if (m.d) d++; })); return { e, p, d, n }; });
+  await page.evaluate(() => { navigate('cronograma'); abrirModalPlano(); }); await page.waitForTimeout(250);
+  const txtPl = await page.evaluate(() => document.getElementById('plano-modal-corpo').innerText);
+  ok(!/não foram achados no edital/.test(txtPl) && /Peso por disciplina/.test(txtPl) && /sem alteração/.test(txtPl), 'PLANO_PCPE real: todos os itens existem no edital; garantir passada fica sem alteração', JSON.stringify(esperado));
+  const estadoAntes = await page.evaluate(() => JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }));
+  const [dlr] = await Promise.all([page.waitForEvent('download'), page.click('#plano-aplicar')]); await page.waitForTimeout(600);
+  const ap2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); const pd = Object.fromEntries(Object.entries(planoAtual().questoes).map(([k, v]) => [k, v.p])); return { e, p, d, pd, h: JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }), sim: simulados.length }; });
+  ok(ap2.e === esperado.e && ap2.p === esperado.p && ap2.d === esperado.d, 'PLANO_PCPE real: marca exatamente as estrelas, pesos e diagnósticos da proposta', JSON.stringify({ e: ap2.e, p: ap2.p, d: ap2.d }));
+  ok(ap2.pd.portugues === 'alto' && ap2.pd.constitucional === 'baixo' && ap2.pd.informatica === 'medio' && ap2.h === estadoAntes && ap2.sim === 0, 'PLANO_PCPE real: peso por disciplina aplicado; horas, garantir passada e simulados intocados', JSON.stringify(ap2.pd));
+  await page.evaluate(() => desfazerPlano()); await page.waitForTimeout(250);
+  const des2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); return { e, p, d, pd: Object.values(planoAtual().questoes).filter(v => v.p).length, ap: !!planoAplicado }; });
+  ok(des2.e === 0 && des2.p === 0 && des2.d === 0 && des2.pd === 0 && !des2.ap, 'PLANO_PCPE real: Desfazer devolve tudo ao vazio', JSON.stringify(des2));
+  ok(page.erros.length === 0, 'PLANO_PCPE real: sem erros de JavaScript', page.erros.join('|'));
   await page.close();
 
   // ============ Migração: dados que já existiam continuam iguais ============

@@ -112,7 +112,7 @@ if PLAN:
     import glob, importlib.util
     spec = importlib.util.spec_from_file_location('lp', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ler-planilhas.py')); lp = importlib.util.module_from_spec(spec); spec.loader.exec_module(lp)
     ARQ = {'constitucional': {'geral': '4267ff49', 'policial': '247166ed'}, 'estatistica': {'geral': '5a510baa', 'policial': '36dc18a4'},
-           'contabilidade': {'geral': '90bab881', 'policial': '571589a0'}, 'portugues': {'geral': '27ce0a40'}}
+           'contabilidade': {'geral': '90bab881', 'policial': '571589a0'}, 'portugues': {'geral': '27ce0a40'}, 'penal': {'policial': 'fedd48ef'}}
     for d, seg in ARQ.items():
         for nome_seg, pref in seg.items():
             f = glob.glob(os.path.join(PLAN, pref + '*.txt'))
@@ -125,9 +125,6 @@ if PLAN:
                 if not alvo: naomap[(d + ' [planilha ' + nome_seg + ']', titulo[:90])] += n; continue
                 for x in alvo: c[x] += n / len(alvo)
             if nome_seg == 'geral':
-                if d == 'portugues':   # a planilha de Português não inclui Redação Oficial: soma as questões dos cadernos
-                    for r in rows:
-                        if r['disc'] == 'Português' and 'reda..o oficial'.replace('..', 'çã') in r['assunto'].lower(): c['7.1'] += 1
                 hist[d] = c; recente[d] = collections.Counter(); fonte_hist[d] = 'planilhas'
             else: pol[d] = c
 prova = {d: collections.Counter() for d, _, _ in DISCS}; qprova = collections.Counter()

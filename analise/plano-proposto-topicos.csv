@@ -38,32 +38,32 @@ administrativo,11,Licitações e contratos administrativos.,172.0,,30.8,124.0,0.
 administrativo,12.1,Legislação pertinente.,19.0,,3.4,9.0,0.2,0.0504,,medio,nao_estudado
 administrativo,12.2,Disposições constitucionais aplicáveis.,11.0,,2.0,7.0,0.2,0.0432,,medio,nao_estudado
 administrativo,13,"Cargo, emprego e função pública.",0,,0.0,0,0.2,0.0333,,baixo,nao_estudado
-penal,1,Princípios básicos.,5.0,,3.5,2.0,0,0.0176,,baixo,nao_estudado
-penal,2,Crime e contravenção penal.,4.0,,2.8,0,0,0.0141,,baixo,nao_estudado
-penal,3.1,Lei penal no tempo e no espaço.,1.0,,0.7,1.0,0,0.0035,,baixo,nao_estudado
-penal,3.2,Tempo e lugar do crime.,0,,0.0,0,0,0.0,,,
-penal,3.3,"Lei penal excepcional, especial e temporária.",0,,0.0,0,0,0.0,,,
-penal,3.4,Territorialidade e extraterritorialidade.,5.0,,3.5,2.0,0,0.0176,,baixo,nao_estudado
-penal,3.5,Contagem de prazo.,0,,0.0,0,0,0.0,,,
-penal,3.6,Irretroatividade da lei penal.,0,,0.0,0,0,0.0,,,
-penal,4,Crimes contra a pessoa.,14.0,,9.9,2.0,0,0.0493,,medio,nao_estudado
-penal,5,Crimes contra o patrimônio.,20.0,,14.1,4.0,1.0,0.1704,sim,alto,nao_estudado
-penal,6,Crimes contra a dignidade sexual.,10.0,,7.0,3.0,1.0,0.1352,sim,alto,nao_estudado
-penal,7,Crimes contra a administração pública.,17.0,,12.0,3.0,1.5,0.2099,sim,alto,nao_estudado
-penal,8,Crimes hediondos (Lei nº 8.072/1990).,2.0,,1.4,1.0,0,0.007,,baixo,nao_estudado
-penal,9,Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989).,3.0,,2.1,1.0,0,0.0106,,baixo,nao_estudado
-penal,10,Crimes de abuso de autoridade (Lei nº 13.869/2019).,8.0,,5.6,3.0,1.0,0.1282,sim,alto,nao_estudado
-penal,11,Crimes de tortura (Lei nº 9.455/1997).,2.0,,1.4,0,0,0.007,,baixo,nao_estudado
-penal,12,Estatuto da Criança e do Adolescente (Lei nº 8.069/1990).,2.0,,1.4,1.0,0,0.007,,baixo,nao_estudado
-penal,13,Organizações criminosas (Lei nº 12.850/2013).,13.0,,9.2,0,0,0.0458,,medio,nao_estudado
-penal,14,Crimes de trânsito (Lei nº 9.503/1997).,3.0,,2.1,2.0,0.5,0.0606,,alto,nao_estudado
-penal,15,Violência doméstica contra a mulher (Lei nº 11.340/2006).,6.0,,4.2,1.0,0,0.0211,,baixo,nao_estudado
-penal,16,Lei de drogas (Lei nº 11.343/2006).,11.0,,7.7,2.0,0,0.0387,,medio,nao_estudado
-penal,17,Violência doméstica contra a criança e o adolescente (Lei nº 14.344/2022).,2.0,,1.4,2.0,0,0.007,,baixo,nao_estudado
-penal,18,Crimes ambientais (Lei nº 9.605/1998).,8.0,,5.6,3.0,0,0.0282,,baixo,nao_estudado
-penal,19,Estatuto do Desarmamento (Lei nº 10.826/2003).,6.0,,4.2,0,0,0.0211,,baixo,nao_estudado
-penal,20,Estatuto da Juventude (Lei nº 12.852/2013).,0,,0.0,0,0,0.0,,,
-penal,21,Disposições constitucionais aplicáveis ao direito penal.,0,,0.0,0,0,0.0,,,
+penal,1,Princípios básicos.,5.0,9.0,4.1,2.0,0,0.0203,,baixo,nao_estudado
+penal,2,Crime e contravenção penal.,4.0,7.0,3.2,0,0,0.016,,baixo,nao_estudado
+penal,3.1,Lei penal no tempo e no espaço.,1.0,3.0,1.1,1.0,0,0.0054,,baixo,nao_estudado
+penal,3.2,Tempo e lugar do crime.,0,0,0.0,0,0,0.0,,,
+penal,3.3,"Lei penal excepcional, especial e temporária.",0,0,0.0,0,0,0.0,,,
+penal,3.4,Territorialidade e extraterritorialidade.,5.0,6.0,3.4,2.0,0,0.017,,baixo,nao_estudado
+penal,3.5,Contagem de prazo.,0,0,0.0,0,0,0.0,,,
+penal,3.6,Irretroatividade da lei penal.,0,0,0.0,0,0,0.0,,,
+penal,4,Crimes contra a pessoa.,14.0,15.0,9.2,2.0,0,0.0458,,medio,nao_estudado
+penal,5,Crimes contra o patrimônio.,20.0,31.0,15.2,4.0,1.0,0.1758,sim,alto,nao_estudado
+penal,6,Crimes contra a dignidade sexual.,10.0,11.0,6.6,3.0,1.0,0.133,sim,alto,nao_estudado
+penal,7,Crimes contra a administração pública.,17.0,21.0,11.7,3.0,1.5,0.2086,sim,alto,nao_estudado
+penal,8,Crimes hediondos (Lei nº 8.072/1990).,2.0,3.0,1.5,1.0,0,0.0075,,baixo,nao_estudado
+penal,9,Crimes resultantes de preconceito de raça ou de cor (Lei nº 7.716/1989).,3.0,3.0,1.9,1.0,0,0.0096,,baixo,nao_estudado
+penal,10,Crimes de abuso de autoridade (Lei nº 13.869/2019).,8.0,8.0,5.1,3.0,1.0,0.1256,sim,alto,nao_estudado
+penal,11,Crimes de tortura (Lei nº 9.455/1997).,2.0,3.0,1.5,0,0,0.0075,,baixo,nao_estudado
+penal,12,Estatuto da Criança e do Adolescente (Lei nº 8.069/1990).,2.0,2.0,1.3,1.0,0,0.0064,,baixo,nao_estudado
+penal,13,Organizações criminosas (Lei nº 12.850/2013).,13.0,15.0,8.7,0,0,0.0437,,medio,nao_estudado
+penal,14,Crimes de trânsito (Lei nº 9.503/1997).,3.0,4.0,2.1,2.0,0.5,0.0607,,alto,nao_estudado
+penal,15,Violência doméstica contra a mulher (Lei nº 11.340/2006).,6.0,8.0,4.3,1.0,0,0.0213,,baixo,nao_estudado
+penal,16,Lei de drogas (Lei nº 11.343/2006).,11.0,15.0,7.9,2.0,0,0.0395,,medio,nao_estudado
+penal,17,Violência doméstica contra a criança e o adolescente (Lei nº 14.344/2022).,2.0,2.0,1.3,2.0,0,0.0064,,baixo,nao_estudado
+penal,18,Crimes ambientais (Lei nº 9.605/1998).,8.0,11.0,5.8,3.0,0,0.0288,,baixo,nao_estudado
+penal,19,Estatuto do Desarmamento (Lei nº 10.826/2003).,6.0,7.0,4.0,0,0,0.0202,,baixo,nao_estudado
+penal,20,Estatuto da Juventude (Lei nº 12.852/2013).,0,1.0,0.2,0,0,0.0011,,baixo,nao_estudado
+penal,21,Disposições constitucionais aplicáveis ao direito penal.,0,0,0.0,0,0,0.0,,,
 processual_penal,1,"Aplicação da lei processual no tempo, no espaço e em relação às pessoas.",9.0,,4.8,2.0,1.0,0.1239,,alto,nao_estudado
 processual_penal,2,Inquérito policial.,60.0,,31.9,13.0,2.0,0.3596,sim,alto,nao_estudado
 processual_penal,3.1,Exame de corpo de delito e perícias em geral.,15.0,,8.0,2.0,1.0,0.1399,sim,alto,nao_estudado
@@ -81,24 +81,24 @@ processual_penal,6,Lei nº 7.960/1989 (prisão temporária).,7.0,,3.7,1.0,0,0.01
 processual_penal,7,Juizados especiais criminais (Lei nº 9.099/1995).,22.0,,11.7,5.0,0,0.0585,,medio,nao_estudado
 processual_penal,8,Investigação criminal (Lei nº 12.830/2013).,1.0,,0.5,0,0,0.0027,,baixo,nao_estudado
 processual_penal,9,Disposições constitucionais aplicáveis ao direito processual penal.,0,,0.0,0,0,0.0,,,
-portugues,1,Compreensão e interpretação de textos de gêneros variados.,302.0,,32.1,0,1.0,0.2023,sim,alto,nao_estudado
-portugues,2,Reconhecimento de tipos e gêneros textuais.,51.0,,5.4,0,0,0.0271,,baixo,nao_estudado
-portugues,3,Domínio da ortografia oficial.,5.0,,0.5,0,0,0.0027,,baixo,nao_estudado
-portugues,4.1,"Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual.",142.0,,15.1,0,3.0,0.2005,sim,alto,nao_estudado
-portugues,4.2,Emprego de tempos e modos verbais.,27.0,,2.9,0,0,0.0144,,baixo,nao_estudado
-portugues,5.1,Emprego das classes de palavras.,24.0,,2.6,0,0,0.0128,,baixo,nao_estudado
+portugues,1,Compreensão e interpretação de textos de gêneros variados.,302.0,,31.8,0,1.0,0.2006,sim,alto,nao_estudado
+portugues,2,Reconhecimento de tipos e gêneros textuais.,51.0,,5.4,0,0,0.0268,,baixo,nao_estudado
+portugues,3,Domínio da ortografia oficial.,18.0,,1.9,0,0,0.0095,,baixo,nao_estudado
+portugues,4.1,"Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual.",142.0,,14.9,0,3.0,0.1997,sim,alto,nao_estudado
+portugues,4.2,Emprego de tempos e modos verbais.,27.0,,2.8,0,0,0.0142,,baixo,nao_estudado
+portugues,5.1,Emprego das classes de palavras.,24.0,,2.5,0,0,0.0126,,baixo,nao_estudado
 portugues,5.2,Relações de coordenação entre orações e entre termos da oração.,3.0,,0.3,0,0,0.0016,,baixo,nao_estudado
-portugues,5.3,Relações de subordinação entre orações e entre termos da oração.,23.0,,2.4,0,1.0,0.0539,,medio,nao_estudado
-portugues,5.4,Emprego dos sinais de pontuação.,66.0,,7.0,0,0.5,0.0559,,medio,nao_estudado
-portugues,5.5,Concordância verbal e nominal.,35.0,,3.7,0,1.0,0.0603,,medio,nao_estudado
-portugues,5.6,Regência verbal e nominal.,17.0,,1.8,0,0,0.009,,baixo,nao_estudado
-portugues,5.7,Emprego do sinal indicativo de crase.,11.0,,1.2,0,0,0.0059,,baixo,nao_estudado
+portugues,5.3,Relações de subordinação entre orações e entre termos da oração.,23.0,,2.4,0,1.0,0.0538,,medio,nao_estudado
+portugues,5.4,Emprego dos sinais de pontuação.,66.0,,6.9,0,0.5,0.0556,,medio,nao_estudado
+portugues,5.5,Concordância verbal e nominal.,38.0,,4.0,0,1.0,0.0617,,medio,nao_estudado
+portugues,5.6,Regência verbal e nominal.,17.0,,1.8,0,0,0.0089,,baixo,nao_estudado
+portugues,5.7,Emprego do sinal indicativo de crase.,11.0,,1.2,0,0,0.0058,,baixo,nao_estudado
 portugues,5.8,Colocação dos pronomes átonos.,1.0,,0.1,0,0,0.0005,,baixo,nao_estudado
-portugues,6.1,Significação das palavras.,39.0,,4.1,0,1.0,0.0624,,medio,nao_estudado
-portugues,6.2,Substituição de palavras ou de trechos de texto.,165.0,,17.6,0,0,0.0878,sim,alto,nao_estudado
+portugues,6.1,Significação das palavras.,39.0,,4.1,0,1.0,0.0622,,medio,nao_estudado
+portugues,6.2,Substituição de palavras ou de trechos de texto.,165.0,,17.4,0,0,0.0868,sim,alto,nao_estudado
 portugues,6.3,Reorganização da estrutura de orações e de períodos do texto.,0,,0.0,0,0.5,0.0208,,baixo,nao_estudado
 portugues,6.4,Reescrita de textos de diferentes gêneros e níveis de formalidade.,0,,0.0,0,0,0.0,,,
-portugues,7.1,Aspectos gerais da redação oficial.,29.0,,3.1,0,1.5,0.0779,sim,alto,nao_estudado
+portugues,7.1,Aspectos gerais da redação oficial.,23.0,,2.4,0,1.5,0.0746,sim,alto,nao_estudado
 portugues,7.2,Finalidade dos expedientes oficiais.,0,,0.0,0,0.5,0.0208,,baixo,nao_estudado
 portugues,7.3,Adequação da linguagem ao tipo de documento.,0,,0.0,0,0.5,0.0208,,baixo,nao_estudado
 portugues,7.4,Adequação do formato do texto ao gênero.,0,,0.0,0,1.5,0.0625,sim,medio,nao_estudado
