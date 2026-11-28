@@ -5,10 +5,12 @@ Uso: python3 tools/analise-plano.py <cadernos.json> <saida: pasta analise/>
 cadernos.json = lista de questões extraídas dos cadernos (disc, id, banca, ano, assunto); só a banca Cebraspe entra."""
 import json, re, sys, csv, collections, os
 CAD, SAIDA = sys.argv[1], sys.argv[2]
+PLAN = sys.argv[3] if len(sys.argv) > 3 else None   # pasta com os .txt das planilhas da TEC (opcional)
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 # ---- parâmetros da proposta (todos ajustáveis) ----
 PESO_HIST, PESO_PROVA = 0.5, 0.5        # peso do histórico e da prova de 2024 no escore do tópico
+PESO_GERAL, PESO_POLICIAL = 0.6, 0.4    # quando há planilha do segmento policial: 60% geral + 40% policial
 ESTRELA_COBERTURA = 0.60                # estrela nos tópicos que, somados, cobrem 60% do escore da disciplina
 ALTO_X, MEDIO_X = 1.5, 0.75             # peso alto/médio: escore >= X vezes a fatia uniforme (1/nº de tópicos)
 DISC_ALTO, DISC_MEDIO = 7, 4            # peso da disciplina pela prova de 2024: >=7 questões alto, 4 a 6 médio, <=3 baixo
@@ -18,7 +20,7 @@ DISCS = [('legislacao_estadual', 'Legislação Estadual', 'NOÇÕES DE DIREITO �
          ('processual_penal', 'Direito Processual Penal', 'NOÇÕES DE DIREITO PROCESSUAL PENAL'), ('portugues', 'Língua Portuguesa', 'LÍNGUA PORTUGUESA'),
          ('informatica', 'Informática', 'INFORMÁTICA'), ('raciocinio', 'Raciocínio Lógico', 'RACIOCÍNIO LÓGICO'),
          ('contabilidade', 'Contabilidade Geral', 'CONTABILIDADE GERAL'), ('estatistica', 'Estatística', 'ESTATÍSTICA')]
-NOME_TEC = {'Legislação_Estadual': 'legislacao_estadual', 'Constitucional': 'constitucional', 'Administrativo': 'administrativo', 'Penal': 'penal',
+NOME_TEC = {'Estatística': 'estatistica', 'Legislação_Estadual': 'legislacao_estadual', 'Constitucional': 'constitucional', 'Administrativo': 'administrativo', 'Penal': 'penal',
             'Processual_Penal': 'processual_penal', 'Português': 'portugues', 'Informática': 'informatica', 'Raciocínio': 'raciocinio', 'Contabilidade': 'contabilidade'}
 
 # ---- edital (do .txt): folhas por disciplina ----
@@ -38,8 +40,8 @@ R = {
  'legislacao_estadual': [(r'6\.425', ['2']), (r'6\.123', ['3']), (r'complementar estadual n.{0,3}137', ['4']), (r'complementar estadual n.{0,3}317', ['5']), (r'constitui..o do estado de pernambuco|constitui..o estadual', ['1'])],
  'constitucional': [(r'poder constituinte', ['1.2']), (r'princ.pios fundamentais', ['1.1']), (r'aplicabilidade|efic.cia|normas constitucionais no tempo', ['2']),
    (r'advocacia p', ['9.2']), (r'defensoria', ['9.3']), (r'minist.rio p.blico', ['9.1']), (r'fun..es essenciais', ['9.1']),
-   (r'servidores|administra..o p.blica', ['5.1']), (r'poder executivo|atribui..es do presidente|presidente da rep|conselho da rep.blica', ['6']),
-   (r'legislativo|emenda . constitui|atribui..es do congresso|controle interno|processo legislativo|senado|c.mara|fiscaliza..o|tribunal de contas|comiss', ['7']), (r'judici.rio|s.mulas vinculantes|tribunais regionais|tribunais e ju.zes|precat.rios|supremo|conselho nacional', ['8']),
+   (r'servidores|administra..o p.blica', ['5.1']), (r'poder executivo|ministros de estado|atribui..es do presidente|presidente da rep|conselho da rep.blica', ['6']),
+   (r'legislativo|medidas provis|leis ordin.rias|congresso nacional|emenda . constitui|atribui..es do congresso|controle interno|organiza..o dos poderes|processo legislativo|senado|c.mara|fiscaliza..o|tribunal de contas|comiss', ['7']), (r'judici.rio|quinto constitucional|juizados especiais|s.mulas vinculantes|tribunais regionais|tribunais e ju.zes|precat.rios|supremo|conselho nacional', ['8']),
    (r'superior tribunal|defesa do estado|estado de defesa|estado de s.tio|for.as armadas|seguran.a p.blica', ['10']),
    (r'organiza..o pol.tico|uni.o|estados|munic.pios|distrito federal|interven..o|compet.ncias|bens', ['4.1']),
    (r'a..o popular|brasileiros natos|direitos|deveres|nacionalidade|soberania popular|alistamento|mandado|habeas|rem.dios|garantias|partidos|trabalhadores|jurisprud.ncia.*individuais', ['3'])],
@@ -69,6 +71,8 @@ R = {
    (r'regra de tr.s', ['3.2']), (r'equa..es|inequa..es', ['4']), (r'fun..o|produto cartesiano|interpreta..o de gr.ficos', ['6']), (r'argumentos|lógica de argumenta', ['10']), (r'propor..es|grandezas|partes proporcionais', ['3.1']),
    (r'fra..es|d.zimas|decimais|n.meros inteiros|n.meros reais', ['1']), (r'progress', ['8']), (r'operadores l.gicos|proposi..es:', ['11.1']), (r'diagramas l.gicos|categ.ricas', ['11.5']), (r'quantificadores|primeira ordem', ['12']),
    (r'unidades de medida', ['2']), (r'sistemas lineares', ['5']), (r'probabilidade', ['13'])],
+ 'estatistica': [(r'gr.fic|forma.*apresenta', ['1.1']), (r'tabela|distribui..o de frequ', ['1.2']), (r'm.dia|moda|quantis|mediana|medidas de posi', ['1.3']), (r'amplitude|desvio|vari.ncia|coeficiente de varia|dispers', ['1.4']),
+   (r'assimetria', ['1.5']), (r'curtose', ['1.6']), (r'eventos e espa.o amostral|introdut.rios|equiprov|axiomas', ['2.1']), (r'condicional|independentes|mutuamente', ['2.2']), (r'tamanho', ['3.2']), (r'amostragem|amostra', ['3.1'])],
  'contabilidade': [(r'conceito, objeto|equa..o patrimonial', ['1', '2']), (r'escritura..o|regimes cont.beis', ['6']), (r'atos e fatos', ['3']), (r'plano de contas', ['5']), (r'balancete', ['8']), (r'balan.o patrimonial', ['9']),
    (r'dre|resultado do exerc', ['10']), (r'cpc|mercadorias|deprecia|pcld|cr.ditos|provis|folha', ['7', '11'])]}
 
@@ -102,6 +106,30 @@ for r in rows:
     for x in alvo:
         hist[d][x] += 1 / len(alvo)
         if (r['ano'] or 0) >= 2024: recente[d][x] += 1 / len(alvo)
+# ---- planilhas da TEC (levantamento do usuário): substituem os cadernos onde são mais completas e trazem o segmento policial ----
+pol = {d: collections.Counter() for d, _, _ in DISCS}; fonte_hist = {d: 'cadernos' for d, _, _ in DISCS}
+if PLAN:
+    import glob, importlib.util
+    spec = importlib.util.spec_from_file_location('lp', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ler-planilhas.py')); lp = importlib.util.module_from_spec(spec); spec.loader.exec_module(lp)
+    ARQ = {'constitucional': {'geral': '4267ff49', 'policial': '247166ed'}, 'estatistica': {'geral': '5a510baa', 'policial': '36dc18a4'},
+           'contabilidade': {'geral': '90bab881', 'policial': '571589a0'}, 'portugues': {'geral': '27ce0a40'}}
+    for d, seg in ARQ.items():
+        for nome_seg, pref in seg.items():
+            f = glob.glob(os.path.join(PLAN, pref + '*.txt'))
+            if not f: continue
+            c = collections.Counter(); nums = {n for n, _ in FOLHAS[d]}
+            for _, titulo, n in lp.ler(f[0])['folhas']:
+                alvo = None
+                for pat, fo in R[d]:
+                    if re.search(pat, titulo.lower()): alvo = [x for x in fo if x in nums]; break
+                if not alvo: naomap[(d + ' [planilha ' + nome_seg + ']', titulo[:90])] += n; continue
+                for x in alvo: c[x] += n / len(alvo)
+            if nome_seg == 'geral':
+                if d == 'portugues':   # a planilha de Português não inclui Redação Oficial: soma as questões dos cadernos
+                    for r in rows:
+                        if r['disc'] == 'Português' and 'reda..o oficial'.replace('..', 'çã') in r['assunto'].lower(): c['7.1'] += 1
+                hist[d] = c; recente[d] = collections.Counter(); fonte_hist[d] = 'planilhas'
+            else: pol[d] = c
 prova = {d: collections.Counter() for d, _, _ in DISCS}; qprova = collections.Counter()
 for q, (d, itens) in PROVA.items():
     qprova[d] += 1
@@ -111,11 +139,13 @@ for q, (d, itens) in PROVA.items():
 os.makedirs(SAIDA, exist_ok=True)
 plano_topicos = []; saida_disc = []
 for d, nome, _ in DISCS:
-    F = FOLHAS[d]; k = len(F); nh = sum(hist[d].values()); npv = sum(prova[d].values())
+    F = FOLHAS[d]; k = len(F); nh = sum(hist[d].values()); npv = sum(prova[d].values()); npol = sum(pol[d].values())
     tem_hist = nh > 0
     esc = {}
     for n, t in F:
-        sh = hist[d][n] / nh if nh else 0; sp = prova[d][n] / npv if npv else 0
+        sh = hist[d][n] / nh if nh else 0
+        if npol and nh: sh = PESO_GERAL * sh + PESO_POLICIAL * pol[d][n] / npol
+        sp = prova[d][n] / npv if npv else 0
         esc[n] = (PESO_HIST * sh + PESO_PROVA * sp) if tem_hist else sp
     ordem = sorted([n for n in esc if esc[n] > 0], key=lambda n: -esc[n]); cum = 0; estr = set()
     tot = sum(esc.values()) or 1
@@ -125,11 +155,11 @@ for d, nome, _ in DISCS:
     for n, t in F:
         s = esc[n]; u = 1 / k
         peso = '' if s <= 0 else 'alto' if s >= ALTO_X * u else 'medio' if s >= MEDIO_X * u else 'baixo'
-        plano_topicos.append({'disc': d, 'num': n, 'topico': t, 'hist_cebraspe': round(hist[d][n], 1), 'hist_pct': round(hist[d][n] / nh * 100, 1) if nh else '', 'hist_2024_em_diante': round(recente[d][n], 1),
+        plano_topicos.append({'disc': d, 'num': n, 'topico': t, 'hist_geral': round(hist[d][n], 1), 'hist_policial': round(pol[d][n], 1) if npol else '', 'hist_pct': round((PESO_GERAL * hist[d][n] / nh + PESO_POLICIAL * pol[d][n] / npol if npol else hist[d][n] / nh) * 100, 1) if nh else '', 'hist_2024_em_diante': round(recente[d][n], 1),
                               'prova_2024': round(prova[d][n], 2), 'escore': round(s, 4), 'estrela': 'sim' if n in estr else '', 'peso': peso, 'diagnostico': 'nao_estudado' if s > 0 else ''})
     qd = qprova[d]; pd = 'alto' if qd >= DISC_ALTO else 'medio' if qd >= DISC_MEDIO else 'baixo'
-    saida_disc.append({'disc': d, 'nome': nome, 'questoes_prova_2024': qd, 'pct_prova': round(qd / 60 * 100, 1), 'peso_disciplina': pd, 'hist_cebraspe_total': totais[d], 'hist_mapeado': round(nh),
-                       'hist_anos': ' '.join(f'{a}:{n}' for a, n in sorted(anos[d].items()) if a), 'folhas_edital': k, 'folhas_com_estrela': len(estr)})
+    saida_disc.append({'disc': d, 'nome': nome, 'questoes_prova_2024': qd, 'pct_prova': round(qd / 60 * 100, 1), 'peso_disciplina': pd, 'hist_cebraspe_total': totais[d], 'hist_mapeado': round(nh), 'hist_policial': round(npol), 'fonte_historico': fonte_hist[d],
+                       'hist_anos': ' '.join(f'{a}:{n}' for a, n in sorted((a, n) for a, n in anos[d].items() if a)), 'folhas_edital': k, 'folhas_com_estrela': len(estr)})
 def grava(nome, linhas):
     with open(os.path.join(SAIDA, nome), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(linhas[0].keys())); w.writeheader(); w.writerows(linhas)

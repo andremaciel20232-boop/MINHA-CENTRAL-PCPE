@@ -6,7 +6,7 @@ PASTA, SAIDA = sys.argv[1], sys.argv[2]
 def disc(f):
     k = f.lower()
     for g, n in [('processual', 'Processual_Penal'), ('constitucional', 'Constitucional'), ('administrativo', 'Administrativo'), ('contabilidade', 'Contabilidade'), ('legisla', 'Legislação_Estadual'),
-                 ('penal', 'Penal'), ('racioc', 'Raciocínio'), ('inform', 'Informática'), ('portugu', 'Português')]:
+                 ('penal', 'Penal'), ('estat', 'Estatística'), ('racioc', 'Raciocínio'), ('inform', 'Informática'), ('portugu', 'Português')]:
         if g in k: return n
 q = {}
 for f in sorted(glob.glob(os.path.join(PASTA, '*Caderno*.txt'))):

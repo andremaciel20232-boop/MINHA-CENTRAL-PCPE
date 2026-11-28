@@ -1,37 +1,36 @@
-# Relatório 1 · Histórico da Cebraspe nos cadernos
+# Relatório 1 · Histórico da Cebraspe
 
-Fonte: cadernos da TEC (questões únicas, duplicatas entre cadernos removidas). **Filtro puramente Cebraspe**: questões de outras bancas ficam fora de todas as contas.
+Fontes: cadernos da TEC (questões únicas, duplicatas removidas) e planilhas de incidência levantadas pelo Felipe (segmento geral e, quando existe, segmento policial). **Filtro puramente Cebraspe**: questões de outras bancas ficam fora de todas as contas.
 
-| Disciplina | Questões nos cadernos | Cebraspe (usadas) | Outras bancas (retiradas) | Do PC-PE | Anos (Cebraspe) |
-|---|--:|--:|--:|--:|---|
-| Legislação Estadual | 132 | 19 | 113 | 11 | 2010:1 2016:10 2022:1 2024:7 |
-| Direito Constitucional | 160 | 160 | 0 | — | 2025:62 2026:98 |
-| Direito Administrativo | 560 | 560 | 0 | 14 | 2023:169 2024:114 2025:95 2026:182 |
-| Direito Penal | 213 | 144 | 69 | 23 | 2022:111 2024:23 2025:10 |
-| Direito Processual Penal | 200 | 200 | 0 | 14 | 2020:4 2021:9 2022:106 2023:39 2024:20 2025:12 2026:10 |
-| Língua Portuguesa | 845 | 845 | 0 | 15 | 2020:38 2021:155 2022:166 2023:145 2024:143 2025:72 2026:126 |
-| Informática | 140 | 140 | 0 | 9 | 2022:75 2023:19 2024:27 2025:8 2026:11 |
-| Raciocínio Lógico | 292 | 292 | 0 | 9 | 2021:25 2022:68 2023:57 2024:65 2025:23 2026:54 |
-| Contabilidade Geral | 143 | 143 | 0 | 6 | 2022:38 2023:13 2024:33 2025:24 2026:35 |
-| Estatística | — | — | — | — | sem caderno |
+| Disciplina | Fonte do histórico | Geral (mapeado) | Policial | Cadernos: Cebraspe / outras bancas | Anos (cadernos) |
+|---|---|--:|--:|--:|---|
+| Legislação Estadual | cadernos | 19 | 0 | 19 / 113 | 2010:1 2016:10 2022:1 2024:7 |
+| Direito Constitucional | planilhas | 772 | 85 | 160 / 0 | 2025:62 2026:98 |
+| Direito Administrativo | cadernos | 558 | 0 | 560 / 0 | 2023:169 2024:114 2025:95 2026:182 |
+| Direito Penal | cadernos | 142 | 0 | 144 / 69 | 2022:111 2024:23 2025:10 |
+| Direito Processual Penal | cadernos | 188 | 0 | 200 / 0 | 2020:4 2021:9 2022:106 2023:39 2024:20 2025:12 2026:10 |
+| Língua Portuguesa | planilhas | 940 | 0 | 845 / 0 | 2020:38 2021:155 2022:166 2023:145 2024:143 2025:72 2026:126 |
+| Informática | cadernos | 140 | 0 | 140 / 0 | 2022:75 2023:19 2024:27 2025:8 2026:11 |
+| Raciocínio Lógico | cadernos | 290 | 0 | 292 / 0 | 2021:25 2022:68 2023:57 2024:65 2025:23 2026:54 |
+| Contabilidade Geral | planilhas | 143 | 31 | 143 / 0 | 2022:38 2023:13 2024:33 2025:24 2026:35 |
+| Estatística | planilhas | 125 | 23 | 125 / 0 | 2022:26 2023:17 2024:30 2025:26 2026:25 |
 
-Estatística não tem caderno: só a prova de 2024 serve de base.
+**Retiradas por não serem da Cebraspe (cadernos):** Penal 69 questões; Legislação Estadual 113 (restaram 19). Principais bancas retiradas: FCC 46; IAUPE 28; FUNDATEC 23; INCAB (ex-FUNCAB) 17; AVANÇASP 14; IGEDUC 11.
 
-**Retiradas por não serem da Cebraspe:** Penal 69 questões; Legislação Estadual 113 questões (restaram 19: 10 da Lei 6.425/1972, 6 da Lei 6.123/1968, 2 da LC 317/2015 e 1 da LC 137/2008). Principais bancas retiradas: FCC 46; IAUPE 28; FUNDATEC 23; INCAB (ex-FUNCAB) 17; AVANÇASP 14; IGEDUC 11.
+**Suposição a confirmar:** as planilhas de Constitucional, Português, Estatística e Contabilidade foram tratadas como já filtradas para a Cebraspe (o texto delas não informa a banca). Os cadernos, esses sim, trazem a banca de cada questão.
 
-## Cuidados com amostras pequenas ou concentradas
+## Cuidados com as amostras
 
-- **Legislação Estadual:** 19 questões da Cebraspe (7 de 2024, 10 de 2016). Por isso a prova de 2024 pesa tanto quanto o histórico no escore.
-- **Direito Penal (Cebraspe):** 111 das 144 questões são de 2022; só 33 são de 2024 e 2025. A leitura é válida, mas concentrada.
-- **Constitucional:** só 2025 e 2026 (160 questões); **Administrativo:** 2023 a 2026, e quase tudo é lei federal (14.133, 11.079, 11.107, 13.019, 9.784).
-- **Processual Penal:** 106 das 200 são de 2022. **Informática:** 75 das 140 são de 2022.
+- **Legislação Estadual:** 19 questões da Cebraspe (7 de 2024, 10 de 2016). A prova de 2024 pesa tanto quanto o histórico.
+- **Direito Penal:** o caderno tem 144 questões da Cebraspe, 111 de 2022. **A planilha policial de 2016 a 2019 ainda não chegou**; Penal segue só com cadernos e prova.
+- **Constitucional:** planilhas de 2019 a 2026 (746 questões mapeadas no geral e 82 no segmento policial); o caderno traz só 160 questões de 2025 e 2026. **Administrativo:** 2023 a 2026, quase tudo lei federal.
+- **Estatística:** agora tem 125 questões (23 policiais), das quais a prova de 2024 mostra o formato.
 
 ## Língua Portuguesa: o banco extenso, com nuances
 
-- 845 questões da Cebraspe em 5 cadernos (2020 a 2026; 2021 a 2024 concentram 609). Só 15 são do PC-PE.
-- **Interpretação de textos (200 questões, 23,7%) e reescrita de frases (165, 19,5%) dominam** o banco geral. Interpretação não tem item "técnico" no edital além do 1.
-- **Redação oficial aparece em apenas 28 questões (3,3%)** no banco, mas **na prova de 2024 do PC-PE foram 4 das 12 questões de Português (33%)** (itens 7.1 a 7.4, Manual de Redação da Presidência). O banco geral subestima esse bloco para este concurso: o peso dele vem da prova.
-- **Coesão e conectores (item 4.1)**: 139 questões no banco (16,4%) e 3 das 12 na prova de 2024 (25%). É o tópico técnico mais forte.
-- Conjunção (54), pontuação (66) e concordância (35) são cobrados sempre, mas cada um vale pouco isolado; entram como peso médio.
-- Itens que o banco quase não cobra (ortografia, acentuação, crase, regência, colocação pronominal, hífen) ficam com peso baixo; não somem, mas não lideram o estudo.
+- 940 questões mapeadas (planilha de 922 mais 28 de Redação Oficial dos cadernos; 10 questões da planilha ficaram sem leitura por quebra de linha).
+- **Interpretação de textos (item 1) lidera: 302 questões (32.1%)** e a reescrita (item 6.2) vem com 165 (17.6%).
+- **Redação oficial (7.x) é só 29 questões (3.1%) no banco, mas na prova de 2024 foram 4 das 12 de Português (33%)**: o banco subestima esse bloco para este concurso, e o peso dele vem da prova.
+- **Coesão e conectores (4.1):** 142 questões (15.1%) e 3 das 12 na prova de 2024 (25%): o tópico técnico mais forte.
+- Conjunção, pontuação e concordância são cobradas sempre, mas valem pouco isoladas (peso médio). Ortografia, acentuação, crase, regência e colocação pronominal quase não aparecem (peso baixo).
 

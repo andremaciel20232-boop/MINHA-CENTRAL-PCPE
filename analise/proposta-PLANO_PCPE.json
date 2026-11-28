@@ -40,7 +40,7 @@
   },
   "constitucional": {
    "1.1": {
-    "p": "baixo",
+    "p": "medio",
     "d": "nao_estudado"
    },
    "1.2": {
@@ -370,7 +370,6 @@
     "d": "nao_estudado"
    },
    "6.1": {
-    "e": true,
     "p": "medio",
     "d": "nao_estudado"
    },
@@ -397,6 +396,7 @@
     "d": "nao_estudado"
    },
    "7.4": {
+    "e": true,
     "p": "medio",
     "d": "nao_estudado"
    }
@@ -536,6 +536,7 @@
     "d": "nao_estudado"
    },
    "6": {
+    "e": true,
     "p": "medio",
     "d": "nao_estudado"
    },
@@ -566,16 +567,24 @@
   },
   "estatistica": {
    "1.1": {
-    "e": true,
-    "p": "medio",
+    "p": "baixo",
     "d": "nao_estudado"
    },
    "1.3": {
-    "p": "baixo",
+    "e": true,
+    "p": "alto",
+    "d": "nao_estudado"
+   },
+   "1.4": {
+    "p": "medio",
     "d": "nao_estudado"
    },
    "1.5": {
     "p": "baixo",
+    "d": "nao_estudado"
+   },
+   "2.1": {
+    "p": "medio",
     "d": "nao_estudado"
    },
    "2.2": {
@@ -589,7 +598,7 @@
     "d": "nao_estudado"
    },
    "3.2": {
-    "p": "medio",
+    "p": "baixo",
     "d": "nao_estudado"
    }
   }
