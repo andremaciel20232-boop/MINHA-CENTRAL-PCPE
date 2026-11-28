@@ -57,6 +57,12 @@ const refs = fr ? [...fr[1].matchAll(/ref: '([^']*)'/g)].map(x => x[1]) : [];
 ok(refs.length === 4 && refs.every(r => /^— (Provérbios|Isaías|Colossenses|Salmos) \d+:\d+$/.test(r)), 'frases do Painel: só os 4 versículos bíblicos', refs.join(' | '));
 ok(!/ser avisada|estiver pronta/.test(html), 'textos do app sem formas no feminino');
 
+// 5d. Nada específico de outra central veio junto com as melhorias; os dados do plano começam vazios
+ok(!/PLANO_V1|QUESTOES_PADRAO|penal_militar|legislacao_pe\b|Espanhol|Química|Biologia|\bBloco I{1,3}\b/.test(html), 'sem dados nem nomes específicos de outra central (PLANO_V1, QUESTOES_PADRAO, blocos I a III, disciplinas dela)');
+ok(/let PLANO_PCPE = null;/.test(html) && /let SIM_META = \{\};/.test(html), 'PLANO_PCPE e SIM_META começam vazios (aguardam os arquivos)');
+ok(!/alertaEliminacao|calcularEliminacao|renderizarAlertaEliminacao/.test(html), 'sem alerta de eliminação');
+ok(/const SIM_MIN = 2;/.test(html) && /function confirmarMarcaPlano/.test(html) && /function adequarCicloAoSimulado/.test(html), 'trava branda, card Depois do simulado (mínimo de 2 simulados) e Adequar ciclo presentes');
+
 // 6. Marcador das fases pendentes
 ok(/FASES CONFIRMADAS \(Edital nº 1\/2026 PCPE/.test(html) && !/A CONFIRMAR/.test(html), 'fases do edital confirmadas (sem marcador pendente)');
 ok(/parsed\.app !== APP_BACKUP/.test(html), 'restauração bloqueia backup de outra versão');

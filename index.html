@@ -218,7 +218,7 @@
     /* árvore do Edital */
     .edt-lista { display: grid; gap: 8px; }
     .edt-caixa { border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); overflow: hidden; }
-    .edt-linha { display: grid; grid-template-columns: 44px 30px minmax(0,1fr) auto auto; gap: 0 6px; align-items: center; padding: 0 4px 0 0; min-height: 44px; }
+    .edt-linha { display: grid; grid-template-columns: 44px 30px minmax(0,1fr) auto auto auto; gap: 0 6px; align-items: center; padding: 0 4px 0 0; min-height: 44px; }
     .edt-filhos { border-top: 1px solid var(--border-color); padding: 4px 6px 6px; display: grid; gap: 2px; }
     .edt-filhos .edt-linha { border-radius: 10px; }
     .edt-filhos .edt-aninhado { border-top: 0; border-left: 2px solid var(--border-color); margin-left: 22px; padding: 0 0 0 4px; }
@@ -249,6 +249,7 @@
     .sel-det { display: block; font-size: 11px; font-weight: 400; color: var(--text-secondary); margin-top: 1px; } .sel-det i { font-size: 10px; margin: 0 2px 0 0; } .sel-det i + i, .sel-det span + span { margin-left: 8px; }
     .edt-tempo { font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .edt-anel { display: inline-flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+    .edt-linha > .edt-dir { grid-column: 4; } .edt-linha > .fav-bt { grid-column: 5; } .edt-linha > .edt-mais { grid-column: 6; }
     .edt-mais { width: 44px; height: 44px; border-radius: 12px; color: var(--text-secondary); background: none; border: 0; cursor: pointer; display: grid; place-items: center; }
     .edt-mais:hover { background: var(--bg-hover); color: var(--text-primary); }
     .edt-classificar { height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font-size: 11px; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -608,9 +609,9 @@
     @media (min-width: 768px) { .mais-movel { display: none !important; } }
     /* ---------- Barra lateral: L2 no computador (ícones em blocos, grupos e contadores) ---------- */
     :root { --li-painel: #34d399; --lb-painel: rgba(16,185,129,.16); --li-cron: #34d399; --lb-cron: rgba(16,185,129,.16); --li-azul: #60a5fa; --lb-azul: rgba(96,165,250,.16);
-            --li-rev: #fbbf24; --lb-rev: rgba(251,191,36,.16); --li-erros: #fb7185; --lb-erros: rgba(251,113,133,.16); }
+            --li-rev: #fbbf24; --lb-rev: rgba(251,191,36,.16); --li-erros: #fb7185; --lb-erros: rgba(251,113,133,.16); --li-fav: #fbbf24; --lb-fav: rgba(251,191,36,.16); }
     body.light-mode { --li-painel: #047857; --lb-painel: rgba(5,150,105,.12); --li-cron: #047857; --lb-cron: rgba(5,150,105,.12); --li-azul: #1d4ed8; --lb-azul: rgba(37,99,235,.10);
-            --li-rev: #92400e; --lb-rev: rgba(217,119,6,.12); --li-erros: #be123c; --lb-erros: rgba(225,29,72,.10); }
+            --li-rev: #92400e; --lb-rev: rgba(217,119,6,.12); --li-erros: #be123c; --lb-erros: rgba(225,29,72,.10); --li-fav: #92400e; --lb-fav: rgba(217,119,6,.12); }
     .lat-nav { padding: 14px; display: grid; gap: 2px; align-content: start; }
     .lat-grp { display: grid; gap: 4px; }
     .lat-grt { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); padding: 10px 10px 4px; }
@@ -679,10 +680,11 @@
       #main-content .grid > *, #main-content section { min-width: 0; }
       #main-content .overflow-x-auto { position: relative; }   /* o .sr-only da tabela não escapa do recorte */
       #cron-dias button.w-7 { width: 44px; height: 44px; } #cron-dias input, #cron-dias select { min-height: 44px; }
-      .edt-linha, .edt-grupo > .edt-linha { grid-template-columns: 44px 28px minmax(0,1fr) 44px; column-gap: 6px; row-gap: 0; }
-      .edt-linha > .edt-mais { grid-column: 4; grid-row: 1; justify-self: end; }
+      .edt-linha, .edt-grupo > .edt-linha { grid-template-columns: 44px 28px minmax(0,1fr) 44px 44px; column-gap: 6px; row-gap: 0; }
+      .edt-linha > .fav-bt { grid-column: 4; grid-row: 1; justify-self: end; }
+      .edt-linha > .edt-mais { grid-column: 5; grid-row: 1; justify-self: end; }
       .edt-lista:not(.edt-classificando) .edt-dir { display: none; }
-      .edt-classificando .edt-dir { grid-column: 3 / 5; grid-row: 2; justify-self: start; padding: 0 0 6px; }
+      .edt-classificando .edt-dir { grid-column: 3 / 6; grid-row: 2; justify-self: start; padding: 0 0 6px; }
       .edt-classificando .edt-ghost { opacity: .7; }
       /* alvos de 44 px reais; as margens negativas mantêm a linha compacta */
       .edt-estrela::after, .edt-peso:not(span)::after { content: none; }
@@ -934,6 +936,55 @@
     @container fi (max-width: 559px) { .fi-faixa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .fi-foto { aspect-ratio: 4 / 5; } }
     @container fi (min-width: 560px) { .fi-frase { font-size: 19px; } }
     #visualizador-print[data-sem-dados] .vz-dados { display: none; }
+    /* favoritos */
+    .fav-bt { min-height: 32px; min-width: 32px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; flex: none; white-space: nowrap; }
+    .fav-bt .fav-ic { font-size: 15px; line-height: 1; filter: grayscale(1) opacity(.6); } .fav-bt.on { color: var(--text-primary); border-color: var(--estrela); background: var(--estrela-fundo); } .fav-bt.on .fav-ic { filter: none; }
+    .fav-bt:hover { background: var(--bg-hover); } .fav-bt:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    @media (max-width: 767px) { .fav-bt .fav-t { display: none; } .fav-bt { min-height: 44px; min-width: 44px; } .edt-linha > .fav-bt { padding: 0; } }
+    .cr-bl-a .fav-bt { min-height: 44px; }
+    .fv-pasta { background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; } .fv-pasta > summary { min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 16px; cursor: pointer; font-weight: 800; font-size: 15px; list-style: none; } .fv-pasta > summary::-webkit-details-marker { display: none; }
+    .fv-pasta > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; } .fv-pasta > summary .fv-n { margin-left: auto; font-size: 12px; font-weight: 800; border: 1.5px solid var(--border-color); border-radius: 99px; padding: 2px 10px; color: var(--text-secondary); }
+    .fv-pasta[open] > summary { border-bottom: 1px solid var(--border-color); } .fv-lista { display: grid; gap: 10px; padding: 12px; }
+    .fv-vazio { font-size: 13px; color: var(--text-secondary); margin: 0; padding: 12px 16px; }
+    .fv-it { border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 12px; display: grid; gap: 8px; min-width: 0; }
+    .fv-top { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; } .fv-id { flex: 1 1 220px; min-width: 0; margin: 0; font-weight: 700; font-size: 15px; overflow-wrap: anywhere; } .fv-id .fv-num { color: var(--estrela); font-weight: 800; }
+    .fv-bts { display: flex; gap: 4px; flex-wrap: wrap; } .fv-bts .ms-bt { min-height: 44px; }
+    .fv-obs { width: 100%; min-height: 84px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-primary); padding: 10px 12px; font-size: 14px; resize: vertical; font-family: inherit; } .fv-obs:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .fv-lbl { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+    .fv-ag > summary { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 700; font-size: 13px; padding: 0 12px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-panel); list-style: none; } .fv-ag > summary::-webkit-details-marker { display: none; }
+    .fv-ag-f { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 8px; } .fv-ag-f label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13.5px; } .fv-ag-f input[type=radio] { width: 20px; height: 20px; accent-color: #10b981; }
+    .fv-rev { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+    .ds-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; } @media (min-width: 1100px) { .ds-lista { grid-template-columns: 1fr 1fr; } }
+    .ds-it { border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
+    .ds-top { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; } .ds-top b { font-size: 14px; }
+    .ds-it p { margin: 0; font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; } .ds-it p b { color: var(--text-primary); }
+    .ds-h { font-size: 13px !important; } .ds-h b { font-variant-numeric: tabular-nums; }
+    .ds-it.sobe { border-color: var(--mc-ruim-bd); } .ds-d { font-weight: 800; color: var(--text-primary); }
+    .ds-regras { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; } .ds-acoes { display: grid; gap: 8px; } .ds-acoes small { color: var(--text-secondary); font-size: 12.5px; }
+    @media (min-width: 768px) { .dash-esq > #sm { grid-column: 1 / -1; } }
+    @media (min-width: 1024px) { .dash-esq > #sm { grid-column: auto; margin-top: 16px; } }
+    .sm-form { display: grid; gap: 12px; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 12px; } .sm-form[hidden] { display: none; }
+    .sm-grp { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; } .sm-grp legend { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); padding: 0; margin-bottom: 4px; }
+    .sm-cmp { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 8px; align-items: center; font-size: 13px; } .sm-cmp input { text-align: center; padding: 0 6px; }
+    .sm-cmp small { color: var(--text-secondary); font-size: 11.5px; display: block; }
+    .sm-cab2 { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm-cab2 label { display: grid; gap: 4px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+    .sm-erro { color: var(--mc-ruim-t); font-size: 13px; font-weight: 700; margin: 0; } .sm-erro:empty { display: none; }
+    .sm-acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sm-lista { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .sm-it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 10px 12px; min-width: 0; }
+    .sm-it b { font-size: 14px; } .sm-it .el-det { grid-column: 1; } .sm-it .sm-bt { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 4px; }
+    .sm-graf { width: 100%; height: auto; display: block; } .sm-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--text-secondary); } .sm-leg span { display: inline-flex; align-items: center; gap: 6px; }
+    .pl-sec { border: 1px solid var(--border-color); border-radius: 14px; background: var(--bg-card); padding: 12px; display: grid; gap: 8px; } .pl-sec h4 { font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+    .pl-tab { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; } .pl-tab td:first-child { overflow-wrap: anywhere; } .pl-tab th:first-child { width: 40%; } .pl-sec { min-width: 0; } .pl-tab th, .pl-tab td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--border-color); vertical-align: top; } .pl-tab th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); }
+    .pl-tab td.n, .pl-tab th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    .pl-acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .el { container-type: inline-size; background: var(--bg-panel); border: 1px solid var(--border-color); border-radius: 18px; padding: 16px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+    .el-cab { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .el-cab .ms-tit { flex: 1 1 220px; }
+    .el-corpo { display: grid; gap: 10px; } .el-corpo[hidden] { display: none; }
+    .el-nome { font-weight: 800; font-size: 14px; margin: 0; overflow-wrap: anywhere; } .el-det { font-size: 12.5px; color: var(--text-secondary); margin: 0; grid-column: 1; overflow-wrap: anywhere; line-height: 1.35; }
+    .el-sel { grid-row: 1 / span 2; grid-column: 2; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; padding: 6px 10px; border-radius: 99px; border: 1.5px solid currentColor; white-space: nowrap; }
+    .el-sel.ok { color: var(--mc-ok-t); } .el-sel.abaixo { color: var(--mc-ruim-t); } .el-sel.sem { color: var(--text-secondary); }
+    .sm-cmp { grid-template-columns: minmax(0, 1fr) auto; } .sm-par { display: inline-flex; align-items: center; gap: 6px; } .sm-par input { width: 72px; min-height: 44px; text-align: center; padding: 0 6px; } .sm-par b { font-size: 12px; color: var(--text-secondary); }
   </style>
 </head>
 <body class="flex h-screen overflow-hidden">
@@ -963,6 +1014,7 @@
         <span class="lat-grt" id="lat-g2">Acompanhamento</span>
         <button type="button" onclick="navigate('revisoes')" id="nav-revisoes" class="lat-it" style="--li:var(--li-rev);--lb:var(--lb-rev)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span><span class="lat-nm"><span class="nav-longo">Pendências e Revisões</span><span class="nav-curto">Revisões</span></span><span class="lat-cont" id="lat-cont-revisoes" hidden></span></button>
         <button type="button" onclick="navigate('erros')" id="nav-erros" class="lat-it" style="--li:var(--li-erros);--lb:var(--lb-erros)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-book-bookmark"></i></span><span class="lat-nm"><span class="nav-longo">Caderno de Erros</span><span class="nav-curto">Erros</span></span></button>
+        <button type="button" onclick="navigate('favoritos')" id="nav-favoritos" class="lat-it" style="--li:var(--li-fav);--lb:var(--lb-fav)"><span class="lat-ic" aria-hidden="true"><span style="font-size:16px;line-height:1">🏅</span></span><span class="lat-nm"><span class="nav-longo">Caderno de Favoritos</span><span class="nav-curto">Favoritos</span></span></button>
         <button type="button" onclick="navigate('historico')" id="nav-historico" class="lat-it" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span><span class="lat-nm"><span class="nav-longo">Histórico</span><span class="nav-curto">Histórico</span></span></button>
       </div>
     </nav>
@@ -1032,6 +1084,22 @@
                 </div>
                 <button type="button" onclick="adicionarBlocoPlano()" class="ms-bt pri larga">+ Adicionar bloco extra ao dia</button>
               </div>
+            </section>
+
+            <section id="sm" class="el sm" aria-label="Simulados">
+              <div class="el-cab">
+                <div class="ms-tit"><h3>Simulados</h3><p class="ms-sub" id="sm-sub">Registre os acertos por disciplina de cada simulado.</p></div>
+                <button type="button" class="ms-bt pri" id="sm-novo" onclick="abrirFormSimulado()" aria-expanded="false" aria-controls="sm-form"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo simulado</button>
+              </div>
+              <form id="sm-form" class="sm-form" hidden onsubmit="salvarSimulado(event)" novalidate></form>
+              <div id="sm-corpo" class="el-corpo"></div>
+            </section>
+
+            <section id="ds" class="el ds" aria-label="Depois do simulado" style="display:none">
+              <div class="el-cab">
+                <div class="ms-tit"><h3>Depois do simulado</h3><p class="ms-sub" id="ds-sub">Compara os últimos simulados com a meta de cada disciplina e sugere as horas da próxima rodada.</p></div>
+              </div>
+              <div id="ds-corpo" class="el-corpo"></div>
             </section>
           </div>
 
@@ -1118,6 +1186,7 @@
             <p class="text-sec text-sm" id="cron-sub">Monte seus dias do jeito que preferir. A rodada repete os dias em sequência.</p>
           </div>
           <div class="cr-acoes">
+            <button type="button" id="cron-btn-plano" onclick="abrirModalPlano()" class="mc-btn" hidden><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Plano estratégico</button>
             <button type="button" id="cron-btn-montar" onclick="abrirMontarCiclo()" class="mc-btn"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Montar ciclo</button>
             <button type="button" id="cron-btn-editar" onclick="alternarEdicaoCron()" class="mc-btn" aria-pressed="false"><i class="fa-solid fa-pen" aria-hidden="true"></i> <span>Editar ciclo</span></button>
             <button type="button" id="cron-btn-pular-b" onclick="pularDia()" class="mc-btn"><i class="fa-solid fa-forward-step" aria-hidden="true"></i> <span id="cron-btn-pular">Pular dia atual</span></button>
@@ -1150,6 +1219,15 @@
         <div id="rev-resumo" class="rv-resumo mb-4" aria-label="Resumo da semana"></div>
         <div id="rev-marcas-barra" class="mb-4" data-mk-tela="rev"></div>
         <div id="rev-lista" class="rv-fila"></div>
+      </div>
+
+      <!-- ================= CADERNO DE FAVORITOS ================= -->
+      <div id="view-favoritos" class="hidden max-w-6xl mx-auto space-y-5">
+        <header>
+          <h2 class="text-2xl font-bold mb-1"><span aria-hidden="true">🏅</span> Caderno de Favoritos</h2>
+          <p class="text-sec text-sm" id="fav-sub">Tópicos do edital que você favoritou, em uma pasta por disciplina. Aqui não há conta, nota nem ciclo: é só para anotar e revisar.</p>
+        </header>
+        <div id="fav-corpo" class="space-y-3 pb-16"></div>
       </div>
 
       <!-- ================= CADERNO DE ERROS ================= -->
@@ -1298,6 +1376,7 @@
       <div class="mais-alca" aria-hidden="true"></div>
       <span class="lat-grt" id="mais-g">Acompanhamento</span>
       <button type="button" class="mais-lk" data-tela="erros" onclick="irPeloMais('erros')" style="--li:var(--li-erros);--lb:var(--lb-erros)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-book-bookmark"></i></span> Caderno de Erros</button>
+      <button type="button" class="mais-lk" data-tela="favoritos" onclick="irPeloMais('favoritos')" style="--li:var(--li-fav);--lb:var(--lb-fav)"><span class="lat-ic" aria-hidden="true"><span style="font-size:15px;line-height:1">🏅</span></span> Caderno de Favoritos</button>
       <button type="button" class="mais-lk" data-tela="historico" onclick="irPeloMais('historico')" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span> Histórico</button>
       <div class="mais-duo">
         <button type="button" class="mais-lk mais-bt" onclick="fecharMaisMovel(); abrirModalBackup()"><i class="fa-solid fa-shield-halved text-brand" aria-hidden="true"></i> Backup &amp; Segurança</button>
@@ -1625,6 +1704,17 @@
         <input type="file" accept=".json" onchange="importarBackup(event)" class="hidden">
       </label>
       <button onclick="document.getElementById('aviso-dados-ilegiveis').classList.add('hidden')" class="w-full py-2 rounded-lg text-xs font-bold text-sec hover-bg">Fechar aviso (continuar sem gravar)</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PLANO ESTRATÉGICO ================= -->
+  <div id="modal-plano" class="hidden fixed inset-0 bg-black/75 z-50 flex items-center justify-center backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="plano-tit-modal">
+    <div class="bg-panel w-full max-w-2xl rounded-2xl border border-theme shadow-2xl overflow-hidden" style="max-height:92vh;display:flex;flex-direction:column">
+      <div class="p-5 border-b border-theme flex justify-between items-center bg-card">
+        <h3 class="font-bold text-base flex items-center gap-2" id="plano-tit-modal"><i class="fa-solid fa-bullseye text-brand" aria-hidden="true"></i> Plano estratégico</h3>
+        <button type="button" onclick="fecharModalPlano()" class="text-sec hover:text-main" aria-label="Fechar"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+      <div class="p-5 space-y-4 pl-corpo" id="plano-modal-corpo" style="overflow-y:auto"></div>
     </div>
   </div>
 
@@ -2300,6 +2390,9 @@
   let lembretes = [];
   let planoDia = {};
   let cadernoErros = [];
+  let simulados = [];        // [{ id, rotulo, data, acertos: { idDisciplina: n }, questoes: { idDisciplina: n } }]
+  let planoAplicado = null;  // { versao, em, anterior } (para desfazer o plano estratégico)
+  let favoritos = [];        // [{ id, discId, nodeId, obs, criadoEm }]: Caderno de Favoritos (não entra em nenhuma conta)
   let cronograma = { dias: [], diaAtual: 0, rodada: 1, historico: [] };
   // Prova objetiva e discursiva do concurso PCPE (Cebraspe): 07/03/2027. Valor inicial; o Felipe pode mudar ou limpar no Painel.
   // Limpada, fica vazia ("data a definir") e não volta sozinha. A coluna de datas do cronograma do edital veio cortada no PDF: confirmar.
@@ -2314,7 +2407,8 @@
       status: r.status || 'programada', tipo: r.tipo || 'Revisão',
       concluidaEm: r.concluidaEm || null,
       // pendência de sessão parcial (Etapa 3): { sessaoId, planejadoMin, estudadoMin, faltamMin, data }
-      ...(r.pendencia ? { pendencia: r.pendencia } : {})
+      ...(r.pendencia ? { pendencia: r.pendencia } : {}),
+      ...(r.fav ? { fav: r.fav } : {})   // 'flashcards' | 'questoes': revisão agendada a partir do Caderno de Favoritos
     };
   }
   function aplicarEstado(p) {
@@ -2332,6 +2426,9 @@
     lembretes = p.lembretes || [];
     planoDia = p.planoDia || {};
     cadernoErros = p.cadernoErros || [];
+    simulados = Array.isArray(p.simulados) ? p.simulados : [];
+    planoAplicado = p.planoAplicado || null;
+    favoritos = Array.isArray(p.favoritos) ? p.favoritos : [];
     cronograma = p.cronograma || { dias: [], diaAtual: 0, rodada: 1, historico: [] };
     preferencias = Object.assign({ duracaoPadrao: 50, dataProva: DATA_PROVA_PADRAO }, p.preferencias || {});
     versaoDados = Number(p.versaoDados) || 1;
@@ -2342,7 +2439,8 @@
     return {
       dados: meusDados, revisoes: minhasRevisoes, registrosEstudo, historicoDiario,
       lembretes, planoDia, cadernoErros, cronograma, preferencias,
-      versaoDados, ...(migracaoEtapa3 ? { migracaoEtapa3 } : {})
+      versaoDados, ...(migracaoEtapa3 ? { migracaoEtapa3 } : {}),
+      ...(simulados.length ? { simulados } : {}), ...(planoAplicado ? { planoAplicado } : {}), ...(favoritos.length ? { favoritos } : {})
     };
   }
 
@@ -2466,7 +2564,7 @@
   // =====================================================================
   // 6. NAVEGAÇÃO E ATUALIZAÇÃO
   // =====================================================================
-  const TELAS = ['dashboard', 'edital', 'cronograma', 'revisoes', 'erros', 'historico'];
+  const TELAS = ['dashboard', 'edital', 'cronograma', 'revisoes', 'erros', 'favoritos', 'historico'];
   function navigate(tela) {
     if (!liberarEdicaoErro()) return;
     fecharPainelMarcas(false);
@@ -2481,10 +2579,11 @@
     document.getElementById(`nav-${tela}`).setAttribute('aria-current', 'page');
     atualizarContadoresNav();
     document.querySelectorAll('#barra-inferior .bn-it').forEach(b => {
-      const ativoBn = b.dataset.tela === tela || (b.dataset.tela === 'mais' && (tela === 'erros' || tela === 'historico'));
+      const ativoBn = b.dataset.tela === tela || (b.dataset.tela === 'mais' && (tela === 'erros' || tela === 'favoritos' || tela === 'historico'));
       if (ativoBn) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     if (tela === 'erros') voltarVitrineErros();
+    if (tela === 'favoritos') renderizarFavoritos();
     if (tela === 'cronograma') { cronEditando = false; cronAbertos.clear(); mostrarCronogramaPrincipal(); renderizarCronograma(); }
     if (tela === 'revisoes') renderizarRevisoes();
     if (tela === 'historico') { popularFiltrosHist(); renderizarHistorico(); }
@@ -2527,6 +2626,10 @@
     renderizarEdital();
     renderizarLembretes();
     renderizarPlanoDia();
+    if (visivel('view-favoritos')) renderizarFavoritos();
+    renderizarSimulados();
+    renderizarDepoisSimulado();
+    renderizarBotaoPlano();
     renderizarVitrineErros();
     if (visivel('erros-disc')) renderizarMuralErros();
     if (visivel('view-cronograma')) { renderizarCronograma(); renderizarMontarCiclo(); }
@@ -2571,6 +2674,345 @@
   }
 
   // ---- Herói do Dashboard (só leitura: usa registros, histórico diário e edital já salvos) ----
+  // =====================================================================
+  // Caderno de Favoritos: favoritar tópicos do edital, anotar e agendar revisão.
+  // Não entra em ciclo, cronograma, alerta nem em nenhuma métrica. Só a revisão agendada aparece em Pendências e Revisões.
+  // =====================================================================
+  const favoritoDe = (discId, nodeId) => favoritos.find(f => f.discId === discId && f.nodeId === nodeId);
+  function favBtnHTML(discId, nodeId) {
+    const on = !!favoritoDe(discId, nodeId);
+    return `<button type="button" class="fav-bt${on ? ' on' : ''}" aria-pressed="${on}" onclick="alternarFavorito('${discId}','${nodeId}')" title="${on ? 'Favoritado. Toque para remover dos favoritos' : 'Favoritar este tópico'}" aria-label="${on ? 'Favoritado. Toque para remover dos favoritos' : 'Favoritar este tópico'}"><span class="fav-ic" aria-hidden="true">🏅</span><span class="fav-t">${on ? 'Favoritado' : 'Favoritar'}</span></button>`;
+  }
+  function alternarFavorito(discId, nodeId) {
+    const f = favoritoDe(discId, nodeId);
+    if (f) {
+      if ((f.obs || '').trim() && !confirm('Remover este tópico dos favoritos? A observação escrita nele será apagada.')) return;
+      favoritos = favoritos.filter(x => x !== f);
+    } else {
+      if (!getNodeRef(discId, nodeId).node) return;
+      favoritos.push({ id: novoId(), discId, nodeId, obs: '', criadoEm: new Date().toISOString() });
+    }
+    salvarTudo();
+  }
+  function removerFavorito(id) {
+    const f = favoritos.find(x => x.id === id); if (!f) return;
+    if (!confirm(`Remover "${nomeSemNumero((getNodeRef(f.discId, f.nodeId).node || {}).nome || 'este tópico')}" do Caderno de Favoritos?${(f.obs || '').trim() ? ' A observação será apagada.' : ''}`)) return;
+    favoritos = favoritos.filter(x => x !== f); salvarTudo();
+  }
+  function moverFavorito(id, d) {
+    const i = favoritos.findIndex(x => x.id === id); if (i < 0) return;
+    const disc = favoritos[i].discId; let j = i + d;
+    while (j >= 0 && j < favoritos.length && favoritos[j].discId !== disc) j += d;
+    if (j < 0 || j >= favoritos.length) return;
+    [favoritos[i], favoritos[j]] = [favoritos[j], favoritos[i]]; salvarTudo();
+    const b = document.querySelector(`[data-fv="${id}"] [data-mv="${d}"]:not(:disabled)`) || document.querySelector(`[data-fv="${id}"] [data-mv]:not(:disabled)`); if (b) b.focus({ preventScroll: true });
+  }
+  let favTimer = null;
+  function salvarObsFavorito(id, valor) {
+    const f = favoritos.find(x => x.id === id); if (!f) return;
+    f.obs = valor; clearTimeout(favTimer);
+    favTimer = setTimeout(() => { if (!gravacaoBloqueada) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoAtual())); } catch (e) {} } }, 350);
+  }
+  function abrirFavoritoNoEdital(discId, nodeId) {
+    const { node } = getNodeRef(discId, nodeId); if (!node) return;
+    navigate('edital'); const b = document.getElementById('busca-edital'); if (b) { b.value = nomeSemNumero(node.nome); renderizarEdital(); }
+  }
+  function agendarRevFavorito(ev, id) {
+    ev.preventDefault();
+    const f = favoritos.find(x => x.id === id); if (!f) return;
+    const form = ev.target, modo = form.querySelector('input[type=radio]:checked').value, data = form.querySelector('input[type=date]').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return;
+    minhasRevisoes.push(normalizarRevisao({ discId: f.discId, nodeId: f.nodeId, tipo: modo === 'flashcards' ? 'Flashcards' : 'Questões', dataAgendada: data, status: 'programada', fav: modo }));
+    favMsg = { id, txt: `Revisão (${modo === 'flashcards' ? 'flashcards' : 'questões'}) agendada para ${formatarDataBR(data)}. Ela aparece em Pendências e Revisões como "Favorito 🏅".` };
+    salvarTudo();
+  }
+  let favMsg = null;
+  function renderizarFavoritos() {
+    const el = document.getElementById('fav-corpo'); if (!el) return;
+    const total = favoritos.length;
+    document.getElementById('fav-sub').textContent = total ? `${total} ${total === 1 ? 'tópico favoritado' : 'tópicos favoritados'}, em uma pasta por disciplina. Aqui não há conta, nota nem ciclo: é só para anotar e revisar.` : 'Nenhum favorito ainda. No Edital Verticalizado ou no Cronograma, toque em "Favoritar 🏅" ao lado de um tópico.';
+    const amanha = (() => { const d = new Date(); d.setDate(d.getDate() + 1); return isoLocal(d); })(), hoje = hojeISO();
+    const aberto = new Set([...el.querySelectorAll('details.fv-pasta[open]')].map(x => x.dataset.d));
+    const primeira = !el.dataset.pronto; el.dataset.pronto = '1';
+    el.innerHTML = meusDados.map(d => {
+      const lista = favoritos.filter(f => f.discId === d.id).filter(f => getNodeRef(f.discId, f.nodeId).node);
+      const cards = lista.map((f, k) => {
+        const { node } = getNodeRef(f.discId, f.nodeId), num = numeroEdital(node.nome);
+        const pend = minhasRevisoes.filter(r => r.fav && r.discId === f.discId && r.nodeId === f.nodeId && revAberta(r)).sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada));
+        const msg = favMsg && favMsg.id === f.id ? `<p class="fv-rev" role="status"><b>${esc(favMsg.txt)}</b></p>` : '';
+        return `<article class="fv-it" data-fv="${f.id}"><div class="fv-top"><p class="fv-id"><span class="fv-num">${num ? esc(num) + '.' : ''}</span> ${esc(nomeSemNumero(node.nome))}</p>
+          <div class="fv-bts"><button type="button" class="ms-bt ic" data-mv="-1" onclick="moverFavorito(${f.id}, -1)" aria-label="Subir ${esc(nomeSemNumero(node.nome))}" ${k === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button><button type="button" class="ms-bt ic" data-mv="1" onclick="moverFavorito(${f.id}, 1)" aria-label="Descer ${esc(nomeSemNumero(node.nome))}" ${k === lista.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button><button type="button" class="ms-bt" onclick="abrirFavoritoNoEdital('${f.discId}','${f.nodeId}')"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> Ver no Edital</button><button type="button" class="ms-bt perigo" onclick="removerFavorito(${f.id})" aria-label="Remover ${esc(nomeSemNumero(node.nome))} dos favoritos"><i class="fa-solid fa-trash" aria-hidden="true"></i> Remover</button></div></div>
+          <label class="fv-lbl" for="fv-obs-${f.id}">Observações</label><textarea id="fv-obs-${f.id}" class="fv-obs" placeholder="O que você quer lembrar sobre este tópico" oninput="salvarObsFavorito(${f.id}, this.value)">${esc(f.obs || '')}</textarea>
+          ${pend.length ? `<p class="fv-rev">Revisão agendada: ${pend.map(r => `${formatarDataBR(r.dataAgendada)} · ${r.fav === 'flashcards' ? 'flashcards' : 'questões'}`).join('; ')}</p>` : ''}${msg}
+          <details class="fv-ag"><summary><i class="fa-regular fa-calendar-plus" aria-hidden="true"></i> Agendar revisão</summary><form class="fv-ag-f" onsubmit="agendarRevFavorito(event, ${f.id})"><label><input type="radio" name="fv-modo-${f.id}" value="flashcards" checked> Flashcards</label><label><input type="radio" name="fv-modo-${f.id}" value="questoes"> Questões</label><input type="date" class="ms-campo" style="width:auto" min="${hoje}" value="${amanha}" aria-label="Data da revisão"><button type="submit" class="ms-bt pri">Agendar</button></form></details></article>`;
+      }).join('');
+      const abertaAgora = primeira ? lista.length > 0 : aberto.has(d.id);
+      return `<details class="fv-pasta" data-d="${d.id}"${abertaAgora ? ' open' : ''}><summary><span aria-hidden="true">📁</span> ${esc(d.nome)}<span class="fv-n">${lista.length}</span></summary>${lista.length ? `<div class="fv-lista">${cards}</div>` : '<p class="fv-vazio">Nenhum favorito nesta disciplina.</p>'}</details>`;
+    }).join('');
+    favMsg = null;
+  }
+  // =====================================================================
+  // Simulados, Plano estratégico e "Depois do simulado" (portados de outra central, sem os dados dela)
+  // - Simulados: registro livre por disciplina (acertos e total de questões), gráfico de evolução. Sem linha de corte.
+  // - Plano estratégico: dormente (botão escondido) até existir PLANO_PCPE, montado com os arquivos do Felipe.
+  // - "Depois do simulado": só aparece com SIM_MIN simulados registrados e metas em SIM_META. Nada muda sozinho.
+  // =====================================================================
+  // PLANO_PCPE = { versao, horasSemana: [7 números], garantir: false, pesoDisc: { idDisc: 'alto'|'medio'|'baixo' },
+  //   itens: { idDisc: { 'número no edital': { e: true, p: 'alto'|'medio'|'baixo', d: 'nao_estudado'|'revisar'|'dominio'|'menor' } } },
+  //   simulados: [{ rotulo, acertos: { idDisc: n }, questoes: { idDisc: n } }] (opcional) }
+  let PLANO_PCPE = null;
+  let SIM_META = {};          // meta final por disciplina, em % de acertos. Ex.: { penal: 70 }. Vazia até chegarem os arquivos.
+  const SIM_MIN = 2;          // o card "Depois do simulado" só aparece com 2 ou mais simulados registrados
+  const BLOCOS_PROVA = [
+    { nome: 'Noções de Direito', discs: ['legislacao_estadual', 'constitucional', 'administrativo', 'penal', 'processual_penal'] },
+    { nome: 'Conhecimentos Específicos', discs: ['portugues', 'informatica', 'raciocinio', 'contabilidade', 'estatistica'] }
+  ];
+  const planoQ = id => ((((cronograma.plano || {}).questoes || {})[id]) || {}).q;
+  // total de questões da disciplina num simulado: o registrado no próprio simulado; senão o "Questões" do Montar ciclo
+  function questoesSim(s, id) {
+    const q = s.questoes && s.questoes[id];
+    if (Number.isFinite(q)) return q;
+    const pq = planoQ(id); return Number.isFinite(pq) ? pq : 0;
+  }
+  const taxaSim = (s, id) => { const q = questoesSim(s, id); return Number.isFinite(s.acertos && s.acertos[id]) && q > 0 ? s.acertos[id] / q * 100 : null; };
+  function simuladosOrdenados() { return [...simulados].sort((a, b) => (a.data || '0000').localeCompare(b.data || '0000') || (a.id > b.id ? 1 : -1)); }
+  function resumoSimulado(s) {
+    const blocos = BLOCOS_PROVA.map(b => { const ds = b.discs.filter(i => Number.isFinite(s.acertos[i])); return { nome: b.nome, q: ds.reduce((a, i) => a + questoesSim(s, i), 0), ac: ds.reduce((a, i) => a + s.acertos[i], 0) }; });
+    return { blocos, total: blocos.reduce((a, b) => a + b.ac, 0), q: blocos.reduce((a, b) => a + b.q, 0) };
+  }
+  let simEditando = null;
+  function abrirFormSimulado(id) {
+    const f = document.getElementById('sm-form'), btn = document.getElementById('sm-novo');
+    if (!f.hidden && id === undefined) return fecharFormSimulado();
+    simEditando = id !== undefined ? simulados.find(s => s.id === id) : null;
+    const s = simEditando, n = simulados.length + 1, ant = simuladosOrdenados().filter(x => x !== s).slice(-1)[0];
+    const nome = i => (meusDados.find(d => d.id === i) || {}).nome || i;
+    const total = i => { const v = s && s.questoes && Number.isFinite(s.questoes[i]) ? s.questoes[i] : ant && ant.questoes && Number.isFinite(ant.questoes[i]) ? ant.questoes[i] : planoQ(i); return Number.isFinite(v) ? v : ''; };
+    const ac = i => s && s.acertos && Number.isFinite(s.acertos[i]) ? s.acertos[i] : '';
+    f.innerHTML = `<div class="sm-cab2"><label>Nome<input type="text" id="sm-rot" class="ms-campo" maxlength="40" value="${esc(s ? s.rotulo : 'Simulado ' + n)}"></label><label>Data (opcional)<input type="date" id="sm-data" class="ms-campo" value="${s && s.data ? s.data : ''}"></label></div>`
+      + `<p class="text-sec" style="font-size:12.5px;margin:0">Para cada disciplina, informe os acertos e o total de questões dela neste simulado. Deixe em branco as que não entraram.</p>`
+      + BLOCOS_PROVA.map(b => `<fieldset class="sm-grp"><legend>${esc(b.nome)}</legend>${b.discs.filter(i => meusDados.some(d => d.id === i)).map(i => `<div class="sm-cmp"><span>${esc(nome(i))}</span><span class="sm-par"><input type="number" inputmode="numeric" min="0" class="ms-campo" data-sm="${i}" value="${ac(i)}" aria-label="Acertos em ${esc(nome(i))}" placeholder="acertos"><b aria-hidden="true">de</b><input type="number" inputmode="numeric" min="1" class="ms-campo" data-smq="${i}" value="${total(i)}" aria-label="Total de questões em ${esc(nome(i))}" placeholder="total"></span></div>`).join('')}</fieldset>`).join('')
+      + `<p class="sm-erro" id="sm-erro" role="alert"></p><div class="sm-acoes"><button type="submit" class="ms-bt pri">${s ? 'Salvar alterações' : 'Salvar simulado'}</button><button type="button" class="ms-bt" onclick="fecharFormSimulado()">Cancelar</button></div>`;
+    f.hidden = false; btn.setAttribute('aria-expanded', 'true');
+    const p = f.querySelector('[data-sm]'); if (p) p.focus();
+    f.scrollIntoView({ block: 'nearest' });
+  }
+  function fecharFormSimulado() { document.getElementById('sm-form').hidden = true; document.getElementById('sm-novo').setAttribute('aria-expanded', 'false'); simEditando = null; document.getElementById('sm-novo').focus({ preventScroll: true }); }
+  function salvarSimulado(ev) {
+    ev.preventDefault();
+    const erro = document.getElementById('sm-erro'), acertos = {}, questoes = {}, ruins = [];
+    document.querySelectorAll('#sm-form [data-sm]').forEach(i => {
+      const id = i.dataset.sm, a = i.value.trim(), qEl = document.querySelector(`#sm-form [data-smq="${id}"]`), q = qEl ? qEl.value.trim() : '';
+      if (a === '' && q === '') return;   // disciplina que não entrou neste simulado
+      const nome = (meusDados.find(d => d.id === id) || {}).nome || id;
+      if (!/^\d+$/.test(a) || !/^\d+$/.test(q) || Number(q) < 1 || Number(a) > Number(q)) { ruins.push(nome); return; }
+      acertos[id] = Number(a); questoes[id] = Number(q);
+    });
+    if (ruins.length) { erro.textContent = 'Confira os números (acertos não podem passar do total): ' + ruins.join(', ') + '.'; return; }
+    if (!Object.keys(acertos).length) { erro.textContent = 'Informe os acertos e o total de pelo menos uma disciplina.'; return; }
+    const rotulo = (document.getElementById('sm-rot').value.trim() || 'Simulado ' + (simulados.length + 1)).slice(0, 40), data = document.getElementById('sm-data').value || null;
+    if (simEditando) { simEditando.rotulo = rotulo; simEditando.data = data; simEditando.acertos = acertos; simEditando.questoes = questoes; }
+    else simulados.push({ id: novoId(), rotulo, data, acertos, questoes });
+    simEditando = null; document.getElementById('sm-form').hidden = true; document.getElementById('sm-novo').setAttribute('aria-expanded', 'false');
+    salvarTudo();
+  }
+  function excluirSimulado(id) {
+    const s = simulados.find(x => x.id === id); if (!s) return;
+    if (!confirm(`Excluir "${s.rotulo}"?`)) return;
+    simulados = simulados.filter(x => x.id !== id); salvarTudo();
+  }
+  function graficoSimulados(lista) {
+    const W = 320, H = 150, m = { l: 34, r: 10, t: 10, b: 24 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const x = i => m.l + (lista.length === 1 ? pw / 2 : i * pw / (lista.length - 1)), y = p => m.t + ph * (1 - p / 100);
+    const nomes = [...BLOCOS_PROVA.map(b => b.nome), 'Total'], cores = ['var(--estudo)', 'var(--edt-agora)', 'var(--concluido)'];
+    const series = nomes.map((nome, k) => ({ nome, k, cor: cores[k], pts: lista.map(s => { const r = resumoSimulado(s), v = k < BLOCOS_PROVA.length ? r.blocos[k] : { ac: r.total, q: r.q }; return v.q ? v.ac / v.q * 100 : null; }) }));
+    const marca = (k, cx, cy, cor) => k === 0 ? `<circle cx="${cx}" cy="${cy}" r="4" fill="${cor}"/>` : k === 1 ? `<rect x="${cx - 4}" y="${cy - 4}" width="8" height="8" fill="${cor}"/>` : `<path d="M${cx} ${cy - 5}L${cx + 5} ${cy + 4}L${cx - 5} ${cy + 4}Z" fill="${cor}"/>`;
+    const grade = [0, 25, 50, 75, 100].map(p => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(p)}" y2="${y(p)}" stroke="var(--border-color)" stroke-width="1"/><text x="${m.l - 5}" y="${y(p) + 4}" text-anchor="end" font-size="10" fill="var(--text-secondary)">${p}%</text>`).join('');
+    const rotX = lista.map((s, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--text-secondary)">${i + 1}</text>`).join('');
+    const linhas = series.map(s => { const pts = s.pts.map((p, i) => p === null ? null : [x(i), y(p)]).filter(Boolean); return `${pts.length > 1 ? `<polyline fill="none" stroke="${s.cor}" stroke-width="2" points="${pts.map(q => q.join(',')).join(' ')}"/>` : ''}${pts.map(q => marca(s.k, q[0], q[1], s.cor)).join('')}`; }).join('');
+    const resumoAria = lista.map((s, i) => { const r = resumoSimulado(s); return `simulado ${i + 1}: ${r.blocos.filter(b => b.q).map(b => `${b.nome} ${Math.round(b.ac / b.q * 100)}%`).join(', ')}${r.q ? `, total ${Math.round(r.total / r.q * 100)}%` : ''}`; }).join('; ');
+    return `<svg class="sm-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolução do percentual de acertos por bloco e no total. ${esc(resumoAria)}">${grade}${linhas}${rotX}</svg>`
+      + `<div class="sm-leg" aria-hidden="true"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4" style="fill:var(--estudo)"/></svg>${esc(nomes[0])}</span><span><svg width="12" height="12"><rect x="2" y="2" width="8" height="8" style="fill:var(--edt-agora)"/></svg>${esc(nomes[1])}</span><span><svg width="12" height="12"><path d="M6 1L11 10L1 10Z" style="fill:var(--concluido)"/></svg>Total</span><span>Eixo horizontal: número do simulado</span></div>`;
+  }
+  function renderizarSimulados() {
+    const corpo = document.getElementById('sm-corpo'); if (!corpo) return;
+    const lista = simuladosOrdenados(), nf = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const falta = Math.max(0, SIM_MIN - lista.length);
+    document.getElementById('sm-sub').textContent = lista.length ? `${lista.length} ${lista.length === 1 ? 'simulado registrado' : 'simulados registrados'}.` : 'Registre os acertos por disciplina de cada simulado.';
+    if (!lista.length) { corpo.innerHTML = `<p class="ms-vazio-t">Nenhum simulado registrado ainda. O card "Depois do simulado" aparece quando houver ${SIM_MIN} simulados e as metas por disciplina definidas.</p>`; return; }
+    corpo.innerHTML = graficoSimulados(lista) + `<ul class="sm-lista" aria-label="Simulados registrados">${lista.map((s, i) => { const r = resumoSimulado(s), idj = typeof s.id === 'number' ? s.id : `'${esc(s.id)}'`;
+      return `<li class="sm-it"><b>${i + 1}. ${esc(s.rotulo)}${s.data ? ' · ' + formatarDataBR(s.data) : ''}</b><div class="sm-bt"><button type="button" class="ms-bt ic" onclick="abrirFormSimulado(${idj})" aria-label="Editar ${esc(s.rotulo)}" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button><button type="button" class="ms-bt ic perigo" onclick="excluirSimulado(${idj})" aria-label="Excluir ${esc(s.rotulo)}" title="Excluir"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></div><p class="el-det">${r.total} de ${r.q}${r.q ? ` (${nf(r.total / r.q * 100)}%)` : ''} · ${r.blocos.filter(b => b.q).map(b => `${esc(b.nome)} ${b.ac}/${b.q}`).join(' · ')}</p></li>`; }).join('')}</ul>`
+      + (falta ? `<p class="el-det">Faltam ${falta} ${falta === 1 ? 'simulado' : 'simulados'} para o card "Depois do simulado" aparecer.</p>` : '');
+  }
+
+  // ---------- Plano estratégico (dormente até existir PLANO_PCPE) ----------
+  function folhasDoPlano(disc) { const l = []; percorrerNos(disc.topicos, n => { if (!(n.children && n.children.length)) l.push(n); }); return l; }
+  function planoPreview() {
+    if (!PLANO_PCPE) return [];
+    return meusDados.map(d => {
+      const itens = (PLANO_PCPE.itens || {})[d.id] || {}, porNum = {}; folhasDoPlano(d).forEach(n => { porNum[numeroEdital(n.nome)] = n; });
+      const r = { id: d.id, nome: d.nome, itens: 0, estrelas: 0, pesos: 0, diags: 0, jaMarcados: 0, faltam: [], alvos: [] };
+      Object.entries(itens).forEach(([num, m]) => {
+        const n = porNum[num]; if (!n) { r.faltam.push(num); return; }
+        r.itens++; if (m.e && !n.estrela) r.estrelas++; else if (n.estrela) r.jaMarcados++;
+        if (m.p && !n.peso) r.pesos++; if (m.d && !n.diagnostico) r.diags++;
+        r.alvos.push({ n, m });
+      });
+      return r;
+    });
+  }
+  function renderizarBotaoPlano() { const b = document.getElementById('cron-btn-plano'); if (b) b.hidden = !PLANO_PCPE; }
+  function abrirModalPlano() {
+    if (!PLANO_PCPE) return;
+    document.getElementById('modal-plano').classList.remove('hidden');
+    renderizarModalPlano();
+    const b = document.querySelector('#plano-modal-corpo button'); if (b) b.focus();
+  }
+  function fecharModalPlano() { document.getElementById('modal-plano').classList.add('hidden'); const b = document.getElementById('cron-btn-plano'); if (b) b.focus({ preventScroll: true }); }
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !document.getElementById('modal-plano').classList.contains('hidden')) fecharModalPlano(); });
+  const PD_ROT = { alto: 'Alto', medio: 'Médio', baixo: 'Baixo' };
+  function renderizarModalPlano(msg) {
+    const el = document.getElementById('plano-modal-corpo');
+    if (planoAplicado) {
+      const n = planoAplicado.anterior.nos.length, quando = new Date(planoAplicado.em).toLocaleString('pt-BR');
+      el.innerHTML = `${msg ? `<div class="mc-aviso ok" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${esc(msg)}</span></div>` : ''}
+        <div class="pl-sec"><h4>Plano aplicado em ${esc(quando)}</h4><p class="text-sm text-sec">Foram preenchidos ${n} campos de tópicos (estrela, peso e diagnóstico), os pesos por disciplina, as horas por semana e a regra "Garantir passada completa" no Montar ciclo${planoAplicado.anterior.simIds.length ? `, e ${planoAplicado.anterior.simIds.length} simulados` : ''}.</p>
+        <p class="text-sm text-sec"><b>Desfazer</b> devolve esses campos ao que eram antes. Alterações que você fez depois nesses mesmos campos serão perdidas.</p></div>
+        <div class="pl-acoes"><button type="button" class="ms-bt" onclick="fecharModalPlano()">Fechar</button><button type="button" class="ms-bt perigo" onclick="desfazerPlano()"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Desfazer o plano</button></div>`;
+      return;
+    }
+    const pv = planoPreview(), totalFaltam = pv.reduce((a, r) => a + r.faltam.length, 0);
+    const p = cronograma.plano || {}, hs = Array.isArray(p.horasSemana) ? p.horasSemana : [0, 3, 3, 3, 3, 3, 3], somaH = a => a.reduce((x, y) => x + y, 0);
+    const novasHoras = Array.isArray(PLANO_PCPE.horasSemana) && PLANO_PCPE.horasSemana.length === 7 ? PLANO_PCPE.horasSemana : hs;
+    el.innerHTML = `<p class="text-sm text-sec">Aplica o plano montado a partir dos seus arquivos: peso por disciplina, horas por semana e estrela, peso e diagnóstico dos tópicos. <b>Só preenche o que estiver vazio nos tópicos</b>; nada do que você já marcou é sobrescrito. Antes de aplicar, é baixada uma cópia de segurança, e dá para desfazer depois. O Cronograma não muda sozinho.</p>
+      <div class="pl-sec"><h4>Montar ciclo</h4>
+        <p class="text-sm">Peso por disciplina: ${Object.entries(PLANO_PCPE.pesoDisc || {}).map(([id, v]) => { const d = meusDados.find(x => x.id === id); return `<span class="whitespace-nowrap">${esc(d ? (MC_CURTO[id] || d.nome) : id)} <b>${PD_ROT[v] || '—'}</b></span>`; }).join(' · ') || 'sem alteração'}.</p>
+        <p class="text-sm">Horas por semana: <b>${somaH(hs).toLocaleString('pt-BR')} h</b> → <b>${somaH(novasHoras).toLocaleString('pt-BR')} h</b>. "Garantir uma passada completa": <b>${p.garantir === false ? 'desligado' : 'ligado'}</b> → <b>${PLANO_PCPE.garantir ? 'ligado' : 'desligado'}</b>.</p></div>
+      <div class="pl-sec"><h4>Edital: tópicos marcados</h4>
+        <table class="pl-tab"><thead><tr><th>Disciplina</th><th class="n">Estrelas</th><th class="n">Pesos</th><th class="n" title="Diagnósticos">Diag.</th><th class="n" title="Tópicos que já tinham estrela">Já tinham</th></tr></thead><tbody>${pv.map(r => `<tr><td>${esc(r.nome)}</td><td class="n">${r.estrelas}</td><td class="n">${r.pesos}</td><td class="n">${r.diags}</td><td class="n">${r.jaMarcados}</td></tr>`).join('')}</tbody></table>
+        ${totalFaltam ? `<p class="text-[12px] text-sec"><b>${totalFaltam} itens do plano não foram achados no edital.</b></p>` : ''}</div>
+      ${simulados.length || !(PLANO_PCPE.simulados || []).length ? '' : `<label class="mc-chk"><input type="checkbox" id="plano-sim" checked><span>Registrar os simulados já feitos (${PLANO_PCPE.simulados.length})<small>Entram em "Simulados" no Painel.</small></span></label>`}
+      <div class="pl-acoes"><button type="button" class="ms-bt" onclick="fecharModalPlano()">Cancelar</button><button type="button" class="ms-bt pri" id="plano-aplicar" onclick="aplicarPlano()"><i class="fa-solid fa-download" aria-hidden="true"></i> Fazer backup e aplicar</button></div>
+      <p class="sm-erro" id="plano-erro" role="alert"></p>`;
+  }
+  async function aplicarPlano() {
+    if (planoAplicado || !PLANO_PCPE) return;
+    const botao = document.getElementById('plano-aplicar'), erro = document.getElementById('plano-erro');
+    if (botao) botao.disabled = true;
+    try { await exportarBackup('_antes_do_plano'); }
+    catch (e) { if (erro) erro.textContent = 'Não foi possível baixar a cópia de segurança. Nada foi alterado.'; if (botao) botao.disabled = false; return; }
+    const incluirSim = !simulados.length && !!(document.getElementById('plano-sim') || {}).checked;
+    const ant = { nos: [], plano: null, simIds: [] }, p = planoAtual();
+    ant.plano = { horasSemana: [...p.horasSemana], garantir: p.garantir, pd: {} };
+    meusDados.forEach(d => { const q = p.questoes[d.id]; ant.plano.pd[d.id] = q && PESOS[q.p] ? q.p : ''; });
+    // ciclo: pesos por disciplina, horas por semana e "garantir passada" (o preview mostrou o antes e o depois)
+    const ds = mcDisciplinas(p);
+    Object.entries(PLANO_PCPE.pesoDisc || {}).forEach(([id, v]) => { const di = ds.find(x => x.id === id); if (di && PESOS[v]) p.questoes[id] = { q: di.q, p: v }; });
+    if (Array.isArray(PLANO_PCPE.horasSemana) && PLANO_PCPE.horasSemana.length === 7) p.horasSemana = [...PLANO_PCPE.horasSemana];
+    p.garantir = !!PLANO_PCPE.garantir;
+    // tópicos (só campos vazios)
+    planoPreview().forEach(r => r.alvos.forEach(({ n, m }) => {
+      const reg = (campo, valor) => { ant.nos.push([r.id, n.id, campo, n[campo] || '']); n[campo] = valor; };
+      if (m.e && !n.estrela) reg('estrela', 'sim');
+      if (m.p && PESOS[m.p] && !n.peso) reg('peso', m.p);
+      if (m.d && DIAGNOSTICOS[m.d] && !n.diagnostico) reg('diagnostico', m.d);
+    }));
+    if (incluirSim) (PLANO_PCPE.simulados || []).forEach((s, i) => { const id = 'plano-sim-' + (i + 1) + '-' + novoId(); simulados.push({ id, rotulo: s.rotulo, data: s.data || null, acertos: { ...s.acertos }, ...(s.questoes ? { questoes: { ...s.questoes } } : {}) }); ant.simIds.push(id); });
+    planoAplicado = { versao: PLANO_PCPE.versao || 1, em: new Date().toISOString(), anterior: ant };
+    salvarTudo();
+    renderizarModalPlano('Plano aplicado. Veja o Montar ciclo, o Edital e o card Simulados no Painel.');
+  }
+  function desfazerPlano() {
+    if (!planoAplicado) return;
+    if (!confirm('Desfazer o plano estratégico? Os campos preenchidos por ele voltam ao que eram antes.')) return;
+    const ant = planoAplicado.anterior, p = planoAtual();
+    ant.nos.forEach(([discId, nodeId, campo, antes]) => { const { node } = getNodeRef(discId, nodeId); if (node) node[campo] = antes; });
+    Object.entries(ant.plano.pd).forEach(([id, v]) => { const q = p.questoes[id]; if (q) q.p = v; });
+    p.horasSemana = [...ant.plano.horasSemana]; p.garantir = ant.plano.garantir;
+    simulados = simulados.filter(s => !ant.simIds.includes(s.id));
+    planoAplicado = null;
+    salvarTudo(); renderizarModalPlano();
+  }
+  // Com o plano estratégico aplicado, mexer em estrela ou peso de qualquer tópico pede confirmação (nada fica travado).
+  function confirmarMarcaPlano(discId, nodeId, campo) {
+    if (!planoAplicado) return true;
+    const { node } = getNodeRef(discId, nodeId); if (!node) return true;
+    const doPlano = !!(((PLANO_PCPE && PLANO_PCPE.itens) || {})[discId] || {})[numeroEdital(node.nome)], o = campo === 'estrela' ? 'a estrela' : 'o peso';
+    return confirm(doPlano
+      ? `Este tópico faz parte do plano estratégico. Alterar ${o} muda a ordem sugerida e o contador do plano.\n\nAlterar mesmo?`
+      : `O plano estratégico está ativo. Marcar ${o} neste tópico, que está fora do plano, pode mudar a ordem de prioridade já definida e as horas sugeridas.\n\nAlterar mesmo?`);
+  }
+
+  // ---------- Depois do simulado ----------
+  // Compara a média dos 3 últimos simulados com a meta de cada disciplina (a "meta de agora" sobe em linha reta da média dos
+  // 3 primeiros simulados até a meta final, no início da revisão final) e sugere as horas da próxima rodada: cada acerto abaixo
+  // da meta soma cerca de 10% de horas (com teto de +0,30 no fator) e cada acerto acima tira até 15%. Não há regras especiais por disciplina.
+  function simBase() {
+    const l = simuladosOrdenados().slice(0, 3), m = {};
+    meusDados.forEach(d => { const v = l.map(s => taxaSim(s, d.id)).filter(x => x !== null); if (v.length) m[d.id] = v.reduce((a, b) => a + b, 0) / v.length; });
+    return m;
+  }
+  function simPainel() {
+    const lista = simuladosOrdenados();
+    if (lista.length < SIM_MIN || !Object.keys(SIM_META).length) return null;
+    const ult = lista[lista.length - 1], usados = lista.slice(-3), dataUlt = ult.data || hojeISO();
+    if (!dataProva()) return { ok: false, ult, usados: usados.length, total: resumoSimulado(ult) };
+    const R = mcCalcular(), p = R.p, base = simBase();
+    const ini = p.inicio || (planoAplicado && planoAplicado.em ? planoAplicado.em.slice(0, 10) : (lista[0].data || hojeISO()));
+    let prog = 1; if (R.revIni && R.revIni > ini) prog = Math.max(0, Math.min(1, (mcS2d(dataUlt) - mcS2d(ini)) / (mcS2d(R.revIni) - mcS2d(ini))));
+    const nf = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const linhas = R.discs.map((d, i) => {
+      const tx = usados.map(s => taxaSim(s, d.id)).filter(x => x !== null), media = tx.length ? tx.reduce((a, b) => a + b, 0) / tx.length : null;
+      const meta = Number.isFinite(SIM_META[d.id]) ? SIM_META[d.id] : null, b0 = Number.isFinite(base[d.id]) ? base[d.id] : 0;
+      const qRef = questoesSim(ult, d.id) || (d.q || 0), motivos = [];
+      const metaAgora = meta === null ? null : (b0 >= meta ? meta : b0 + (meta - b0) * prog);
+      let f = 1, gap = 0;
+      if (media === null) motivos.push('sem resultado: horas mantidas');
+      else if (meta === null) motivos.push('sem meta definida: horas mantidas');
+      else {
+        gap = qRef > 0 ? (metaAgora - media) / 100 * qRef : 0;   // diferença em acertos (da meta de agora para a média)
+        f = 1 + Math.max(-0.15, Math.min(0.30, 0.10 * gap));
+        motivos.push(gap > 0.05 ? `abaixo da meta de agora (${nf(media)}% de ${nf(metaAgora)}%)` : gap < -0.05 ? `acima da meta de agora (${nf(media)}% de ${nf(metaAgora)}%)` : 'na meta de agora');
+      }
+      return { id: d.id, nome: d.nome, curto: d.curto, media, meta, metaAgora, gap, f, motivos, hoje: R.horas[i], plano: R.hs.info[i].sug, sug: 0, ultimo: Number.isFinite(ult.acertos[d.id]) ? ult.acertos[d.id] : null, q: questoesSim(ult, d.id) };
+    });
+    const H = R.H;
+    let h = linhas.map(l => l.plano * l.f);
+    const s0 = h.reduce((a, b) => a + b, 0) || 1; h = h.map(x => x * H / s0);
+    const fin = mcMaiorResto(Math.round(H * 2), h.map(x => Math.max(x, 0.0001)), H > 0 ? 1 : 0).map(x => x / 2);
+    const somaSem = p.horasSemana.reduce((a, b) => a + b, 0), sem = x => H ? x / H * somaSem : 0;
+    linhas.forEach((l, k) => { l.sug = fin[k]; l.semHoje = sem(l.hoje); l.semSug = sem(l.sug); });
+    return { ok: H > 0, ult, dataUlt, usados: usados.length, linhas, prog, H, mudou: linhas.some(l => Math.abs(l.sug - l.hoje) >= 0.5), rodada: progressoRodada(), n: lista.length, total: resumoSimulado(ult) };
+  }
+  function renderizarDepoisSimulado() {
+    const sec = document.getElementById('ds'), corpo = document.getElementById('ds-corpo'); if (!sec || !corpo) return;
+    const P = simPainel(); sec.style.display = P ? '' : 'none'; if (!P) { corpo.innerHTML = ''; return; }
+    const nf = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    document.getElementById('ds-sub').textContent = `Último: ${P.ult.rotulo}${P.ult.data ? ' · ' + formatarDataBR(P.ult.data) : ''} · ${P.total.total} de ${P.total.q}. Nada muda sem a sua confirmação.`;
+    if (!P.ok) { corpo.innerHTML = '<div class="mc-aviso"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Defina a data da prova (no Painel ou no Montar ciclo) para calcular as horas sugeridas.</span></div>'; return; }
+    const itens = P.linhas.map(l => {
+      const [ic, tx, cl] = l.media === null || l.meta === null ? ['fa-circle-minus', 'Sem dados', 'sem'] : l.gap > 0.05 ? ['fa-arrow-trend-up', 'Abaixo da meta', 'abaixo'] : ['fa-circle-check', 'Na meta', 'ok'];
+      const dh = l.semSug - l.semHoje, dp = l.hoje ? Math.round((l.sug / l.hoje - 1) * 100) : 0;
+      const delta = Math.abs(l.sug - l.hoje) < 0.5 ? 'mantém' : `${dh > 0 ? '+' : '−'}${nf(Math.abs(dh))} h/sem (${dp > 0 ? '+' : '−'}${Math.abs(dp)}%)`;
+      return `<li class="ds-it${l.sug - l.hoje >= 0.5 ? ' sobe' : ''}"><div class="ds-top"><b>${esc(l.nome)}</b><span class="el-sel ${cl}" style="grid-row:auto;grid-column:auto"><i class="fa-solid ${ic}" aria-hidden="true"></i>${tx}</span></div>
+        <p>${l.ultimo === null ? 'Sem resultado' : `Último <b>${l.ultimo}</b>${l.q ? ` de ${l.q}` : ''}`}${l.media === null ? '' : ` · média ${P.usados === 1 ? 'do simulado' : 'dos ' + P.usados + ' últimos'}: <b>${nf(l.media)}%</b>`}${l.meta === null ? '' : ` · meta de agora <b>${nf(l.metaAgora)}%</b> (final ${nf(l.meta)}%)`}</p>
+        <p class="ds-h">Horas por semana: ${nf(l.semHoje)} → <b>${nf(l.semSug)} h</b> <span class="ds-d">${delta}</span></p><p>${esc(l.motivos.join('; '))}.</p></li>`;
+    }).join('');
+    const meio = P.rodada.total && P.rodada.feitas > 0 && P.rodada.feitas < P.rodada.total;
+    const aviso = meio ? `Rodada em andamento: ${P.rodada.feitas} de ${P.rodada.total} blocos feitos. O melhor momento para adequar é ao fechar a rodada, porque um ciclo novo reinicia as letras.` : 'Você está no começo de uma rodada: é um bom momento para adequar o ciclo.';
+    corpo.innerHTML = `<ul class="ds-lista" aria-label="Meta e horas por disciplina">${itens}</ul>
+      <div class="ds-acoes"><button type="button" class="ms-bt pri" onclick="adequarCicloAoSimulado()" ${P.mudou ? '' : 'disabled'}><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Adequar ciclo a estas horas</button>
+      <small>${P.mudou ? 'Abre o Montar ciclo com as horas já preenchidas. O Cronograma só muda quando você tocar em "Usar este ciclo no Cronograma".' : 'As horas atuais já estão iguais às sugeridas.'} ${esc(aviso)}</small></div>`;
+  }
+  function adequarCicloAoSimulado() {
+    const P = simPainel(); if (!P || !P.ok) return;
+    const p = planoAtual();
+    if (Object.keys(p.ajustes).length && !confirm('O Montar ciclo já tem horas ajustadas por você. Elas serão substituídas pelas horas sugeridas pelo simulado. Continuar?')) return;
+    p.ajustes = {}; P.linhas.forEach(l => { p.ajustes[l.id] = l.sug; });
+    p.ajustesSim = { rotulo: P.ult.rotulo, data: P.ult.data || '' };
+    salvarPlano(); navigate('cronograma'); abrirMontarCiclo();
+    const s4 = document.getElementById('mc-s4'); if (s4) s4.scrollIntoView({ block: 'start' });
+  }
   // Primeiro dia com estudo: recalculado a cada atualização, para acompanhar zerar, edição manual e importação
   function primeiroDiaComEstudo() {
     let menor = null;
@@ -2952,6 +3394,7 @@
   function definirCampoNo(discId, nodeId, campo, valor) {
     const { node } = getNodeRef(discId, nodeId);
     if (!node) return;
+    if (campo === 'peso' && (node.peso || '') !== valor && !confirmarMarcaPlano(discId, nodeId, 'peso')) return;
     node[campo] = valor;
     salvarTudo();
   }
@@ -2959,12 +3402,14 @@
   function alternarEstrela(discId, nodeId) {
     const { node } = getNodeRef(discId, nodeId);
     if (!node) return;
+    if (!confirmarMarcaPlano(discId, nodeId, 'estrela')) return;
     node.estrela = node.estrela ? '' : 'sim';
     salvarTudo();
   }
   function ciclarPeso(discId, nodeId) {
     const { node } = getNodeRef(discId, nodeId);
     if (!node) return;
+    if (!confirmarMarcaPlano(discId, nodeId, 'peso')) return;
     const ordem = ['', 'baixo', 'medio', 'alto'];
     node.peso = ordem[(ordem.indexOf(node.peso || '') + 1) % ordem.length];
     salvarTudo();
@@ -3053,6 +3498,7 @@
       + '</span>';
     // à direita ficam só os atalhos que ainda não foram marcados (aparecem ao passar o mouse ou em "Classificar") e o menu "⋯"
     const lado = `<span class="edt-dir">${node.estrela ? '' : estrelaBtnHTML(discId, node)}${node.peso ? '' : pesoBtnHTML(discId, node)}</span>`
+      + favBtnHTML(discId, node.id)
       + `<button type="button" class="edt-mais" onclick="abrirMenuTopico(event, '${discId}', '${node.id}')" aria-haspopup="menu" aria-label="Mais opções do tópico" title="Mais opções"><i class="fa-solid fa-ellipsis"></i></button>`;
     const numTxt = `<span class="edt-num">${num ? esc(num) + '.' : ''}</span>`;
     const classes = `edt-linha edt-n${nivel >= 2 ? 2 : 1}${feito ? ' edt-feito' : ''}${emFoco ? ' edt-foco' : ''}`;
@@ -3435,7 +3881,7 @@
     return `<div class="cr-bl ses-cron ${parcial ? 'parcial sessao-parcial' : s.feita ? 'feito sessao-concluida' : ''} ${prox ? 'prox' : ''}">
         <label class="cr-ck chk-toque"><input type="checkbox" ${s.feita ? 'checked' : ''} onchange="alternarSessao(${i}, ${s.id})" aria-label="${v.ses === 'bloco' ? 'Bloco' : 'Sessão'} feito: ${nomeD}"></label>
         <div class="cr-bl-c"><span class="cr-bl-d">${nomeD}</span><span class="cr-bl-t">${topico}</span><span class="cr-bl-m">${tags}${marcas}${cronEditando ? '' : `<span class="cr-bl-min">${s.min} min</span>`}</span></div>
-        <div class="cr-bl-a${cronEditando ? '' : ' lado'}">${acao}</div></div>`;
+        <div class="cr-bl-a${cronEditando ? '' : ' lado'}">${nd && !cronEditando ? favBtnHTML(s.disc, nd.id) : ''}${acao}</div></div>`;
   }
   function diaHTML(dia, i) {
     const v = vocabCron(), atual = i === cronograma.diaAtual, feito = diaCompleto(dia), aberto = cronAberto(dia, i);
@@ -3731,7 +4177,8 @@
       return `<div class="mc-lin hd"><span class="n"><i class="mc-cor" style="--c:${d.cor}" aria-hidden="true"></i><span class="nm curto" style="flex:0 1 auto" title="${esc(d.nome)}"><span aria-hidden="true">${esc(d.curto)}</span><span class="sr-only">${esc(d.nome)}</span></span>${aj ? '<span class="mc-aj">ajustado</span>' : ''}<span class="det">${x.pend} ${x.pend === 1 ? 'tópico pendente' : 'tópicos pendentes'} · necessidade ${x.nec.toFixed(2).replace('.', ',')}</span></span>
         <span class="v so-g">${mcPts(x.pontos)} <small>pts</small></span><span class="v"><span class="mc-rm">Sugerido</span>${mcH(x.sug)} h</span>${mcStp('d', d.id, mcH(R.horas[i]) + ' h', 'horas de ' + esc(d.curto), R.horas[i] <= 0)}</div>`; }).join('');
     const dif = Math.round((R.H - R.dist) * 2) / 2;
-    return `<label class="mc-chk"><input type="checkbox" ${R.p.garantir ? 'checked' : ''} data-mcch="gar"><span>Garantir uma passada completa no edital<small>Primeiro reserva o tempo para ver todos os tópicos pendentes; o resto vai para o que mais cai e para as suas lacunas.</small></span></label>
+    const notaSim = R.p.ajustesSim ? `<div class="mc-aviso ok" role="status"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Horas sugeridas pelo simulado <b>${esc(R.p.ajustesSim.rotulo)}</b>${R.p.ajustesSim.data ? ' (' + formatarDataBR(R.p.ajustesSim.data) + ')' : ''}. Confira e use o ciclo. "Restaurar sugestão" volta ao cálculo do plano.</span></div>` : '';
+    return `${notaSim}<label class="mc-chk"><input type="checkbox" ${R.p.garantir ? 'checked' : ''} data-mcch="gar"><span>Garantir uma passada completa no edital<small>Primeiro reserva o tempo para ver todos os tópicos pendentes; o resto vai para o que mais cai e para as suas lacunas.</small></span></label>
       <div class="mc-linha"><span class="mc-pil">Tempo médio por tópico</span>${mcStp('tt', 't', R.p.tempoTopico + ' min', 'tempo médio por tópico', R.p.tempoTopico <= 15)}${Object.keys(R.p.ajustes).length ? '<button type="button" class="mc-btn" data-mc="restaurar" data-k="r">Restaurar sugestão</button>' : ''}</div>
       ${R.hs.falta ? `<div class="mc-aviso ruim">Faltam <b>${mcH(R.hs.falta)} h</b> para ver o edital inteiro até a prova. Aumente as horas por dia, o período ou diminua o tempo por tópico.</div>` : ''}
       <div class="mc-tab"><div class="mc-lin hd cab" aria-hidden="true"><span>Disciplina</span><span class="v so-g">Pontos</span><span class="v">Sugerido</span><span style="text-align:center">Horas</span></div>${linhas}</div>
@@ -3765,6 +4212,7 @@
     else if (mcUI.confirma) {
       const sess = cronograma.dias.reduce((a, d) => a + d.sessoes.length, 0), un = cicloEmLetras() ? (cronograma.dias.length === 1 ? 'letra' : 'letras') : (cronograma.dias.length === 1 ? 'dia' : 'dias');
       acao = `<div class="mc-confirma" role="group" aria-labelledby="mc-conf-t"><b id="mc-conf-t">Antes de trocar, confira:</b><div class="ad"><div><b>Hoje</b>${cronograma.dias.length} ${un} · ${sess} ${sess === 1 ? 'sessão' : 'sessões'} · rodada ${cronograma.rodada}</div><div><b>Depois</b>${c.L} letras · ${c.T} blocos de ${R.bloco} min · rodada ${cronograma.rodada}</div></div>
+        ${progressoRodada().feitas > 0 && progressoRodada().feitas < progressoRodada().total ? `<span><b>Atenção:</b> a rodada está em andamento (${progressoRodada().feitas} de ${progressoRodada().total} blocos feitos). Trocar o cronograma reinicia as letras.</span>` : ''}
         <span>O histórico de rodadas, os registros de estudo e as pendências do Mural não mudam. Faça um <b>Backup</b> antes.</span>
         <div class="mc-acoes"><button type="button" class="mc-btn" data-mc="backup" data-k="b"><i class="fa-solid fa-download" aria-hidden="true"></i> Fazer backup</button><button type="button" class="mc-btn pri" data-mc="ok" data-k="o">Trocar o cronograma</button><button type="button" class="mc-btn" data-mc="cancel" data-k="c">Cancelar</button></div></div>`;
     } else acao = `<button type="button" class="mc-btn ini" data-mc="imp" data-k="i" style="width:100%" ${R.H && R.discs.length ? '' : 'disabled'}>Usar este ciclo no Cronograma</button>`;
@@ -3816,7 +4264,7 @@
     else if (a === 'h') p.horasSemana[+k] = Math.max(0, Math.min(16, (p.horasSemana[+k] || 0) + d * 0.5));
     else if (a === 'tt') p.tempoTopico = Math.max(15, Math.min(240, p.tempoTopico + d * 15));
     else if (a === 'd') { const R = R0(), i = R.discs.findIndex(x => x.id === k); if (i < 0) return; p.ajustes[k] = Math.max(0, R.horas[i] + d * 0.5); }
-    else if (a === 'restaurar') p.ajustes = {};
+    else if (a === 'restaurar') { p.ajustes = {}; delete p.ajustesSim; }
     else if (a === 'redist') {
       const R = R0(), livres = R.discs.map(x => !Number.isFinite(p.ajustes[x.id])), dif = R.H - R.dist;
       const base = R.horas.map((h, i) => livres[i] ? h : 0), sb = base.reduce((x, y) => x + y, 0);
@@ -3837,7 +4285,7 @@
     const a = i.dataset.mcch, p = planoAtual();
     if (a === 'inicio') { if (i.value) { p.inicio = i.value; if (p.fim && p.fim <= p.inicio) p.fim = mcAdd(p.inicio, 1); mcUI.mes = mcInicio(p).slice(0, 7); } }
     else if (a === 'fim') { if (i.value && i.value > mcInicio(p)) { p.fim = i.value; preferencias.dataProva = i.value; atualizarContagemProva(); } }
-    else if (a === 'gar') { p.garantir = i.checked; p.ajustes = {}; }
+    else if (a === 'gar') { p.garantir = i.checked; p.ajustes = {}; delete p.ajustesSim; }
     else if (a === 'outro') { const n = parseInt(i.value, 10); if (n > 0) p.outro = Math.max(15, Math.min(180, n)); }
     else return;
     mcUI.feito = false; mcUI.confirma = false;
@@ -4802,7 +5250,7 @@
       }
     }
     return `<article class="rv-card ${cls}">
-        <div class="rv-q"><span class="rv-quando">${quando}</span>${p ? `<span class="selo-pendencia">Pendência · faltam ${p.faltamMin} min</span>` : `<span class="rv-tipo">${esc(r.tipo)}</span>`}</div>
+        <div class="rv-q"><span class="rv-quando">${quando}</span>${p ? `<span class="selo-pendencia">Pendência · faltam ${p.faltamMin} min</span>` : `<span class="rv-tipo">${r.fav ? 'Favorito 🏅 · ' + esc(r.tipo) : esc(r.tipo)}</span>`}</div>
         <p class="rv-disc">${esc(disc ? disc.nome : '—')}</p>
         <p class="rv-top">${num ? `<span class="rv-num">${esc(num)}.</span> ` : ''}${esc(nome)}</p>
         ${marcasHTML(node)}${detalhe}
@@ -4840,7 +5288,7 @@
     r.status = 'concluida';
     r.concluidaEm = hojeISO();
     const prox = new Date(); prox.setDate(prox.getDate() + dias);
-    minhasRevisoes.push(normalizarRevisao({ discId: r.discId, nodeId: r.nodeId, tipo: r.tipo, dataAgendada: isoLocal(prox), status: 'programada' }));
+    minhasRevisoes.push(normalizarRevisao({ discId: r.discId, nodeId: r.nodeId, tipo: r.tipo, dataAgendada: isoLocal(prox), status: 'programada', ...(r.fav ? { fav: r.fav } : {}) }));
     salvarTudo();
   }
   // Pendência resolvida: sai da aba Pendências (não gera revisão seguinte)
