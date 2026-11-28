@@ -180,7 +180,8 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
     ok(await page.evaluate(() => !document.getElementById('ds') || document.getElementById('ds').style.display === 'none'), `Simulados (${tema}): "Depois do simulado" continua escondido com 1 simulado`);
     await reg('Simulado 2', '2026-12-13', { penal: [6, 10], constitucional: [4, 5], portugues: [7, 10], informatica: [3, 5] }); await page.waitForTimeout(250);
     ok(await page.evaluate(() => simulados.length === 2 && /Simulado 2/.test(document.getElementById('sm-corpo').innerText)), `Simulados (${tema}): segundo simulado registrado`);
-    ok(await page.evaluate(() => document.getElementById('ds').style.display === 'none'), `Simulados (${tema}): com 2 simulados mas sem metas, "Depois do simulado" continua escondido`);
+    ok(await page.evaluate(() => { const m = SIM_META; SIM_META = {}; renderizarDepoisSimulado(); const oculto = document.getElementById('ds').style.display === 'none'; SIM_META = m; renderizarDepoisSimulado(); return oculto; }), `Simulados (${tema}): com 2 simulados mas sem metas, "Depois do simulado" fica escondido`);
+    ok(await page.evaluate(() => document.getElementById('ds').style.display !== 'none'), `Simulados (${tema}): com 2 simulados e as metas de ${'níveis'} carregadas, "Depois do simulado" aparece`);
     await semRolagem(page, `Painel com 2 simulados e gráfico (${tema})`);
     // editar e excluir
     await page.evaluate(() => abrirFormSimulado(simulados[1].id)); await page.waitForTimeout(150);
@@ -281,18 +282,18 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
   const esperado = await page.evaluate(() => { const it = PLANO_PCPE.itens; let e = 0, p = 0, d = 0, n = 0; Object.values(it).forEach(o => Object.values(o).forEach(m => { n++; if (m.e) e++; if (m.p) p++; if (m.d) d++; })); return { e, p, d, n }; });
   await page.evaluate(() => { navigate('cronograma'); abrirModalPlano(); }); await page.waitForTimeout(250);
   const txtPl = await page.evaluate(() => document.getElementById('plano-modal-corpo').innerText);
-  ok(!/não foram achados no edital/.test(txtPl) && /Peso por disciplina/.test(txtPl) && /sem alteração/.test(txtPl), 'PLANO_PCPE real: todos os itens existem no edital; garantir passada fica sem alteração', JSON.stringify(esperado));
+  ok(!/não foram achados no edital/.test(txtPl) && /Peso por disciplina/.test(txtPl) && /Dias de revisão final: 3 → 5/.test(txtPl) && /Horas por semana: 18 h → 24 h/.test(txtPl), 'PLANO_PCPE real: todos os itens existem no edital; preview mostra horas 18→24 h e revisão final 3→5', JSON.stringify(esperado));
   const estadoAntes = await page.evaluate(() => JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }));
   const [dlr] = await Promise.all([page.waitForEvent('download'), page.click('#plano-aplicar')]); await page.waitForTimeout(600);
-  const ap2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); const pd = Object.fromEntries(Object.entries(planoAtual().questoes).map(([k, v]) => [k, v.p])); return { e, p, d, pd, h: JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }), sim: simulados.length }; });
+  const ap2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); const pd = Object.fromEntries(Object.entries(planoAtual().questoes).map(([k, v]) => [k, v.p])); return { e, p, d, pd, h: JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }), rev: mcRevDias(planoAtual()), sim: simulados.length }; });
   ok(ap2.e === esperado.e && ap2.p === esperado.p && ap2.d === esperado.d, 'PLANO_PCPE real: marca exatamente as estrelas, pesos e diagnósticos da proposta', JSON.stringify({ e: ap2.e, p: ap2.p, d: ap2.d }));
-  ok(ap2.pd.portugues === 'alto' && ap2.pd.constitucional === 'baixo' && ap2.pd.informatica === 'medio' && ap2.h === estadoAntes && ap2.sim === 0, 'PLANO_PCPE real: peso por disciplina aplicado; horas, garantir passada e simulados intocados', JSON.stringify(ap2.pd));
+  ok(ap2.pd.portugues === 'alto' && ap2.pd.constitucional === 'baixo' && ap2.pd.informatica === 'medio' && ap2.h === '{"h":[0,4,4,4,4,4,4],"g":true}' && ap2.rev === 5 && ap2.sim === 0, 'PLANO_PCPE real: peso por disciplina, 4 h/dia de seg a sáb, garantir passada ligado e 5 dias de revisão; simulados intocados', JSON.stringify(ap2.pd));
   const gar = await page.evaluate(() => { const R = mcCalcular(), tp = R.p.tempoTopico; const so = R.hs.info.reduce((a, x) => a + x.need, 0) * 60 / tp; const marc = Object.values(PLANO_PCPE.itens).reduce((a, o) => a + Object.keys(o).length, 0); return { so: Math.round(so), marc, txt: mcSecDisc(R).includes('tópicos do plano estratégico') }; });
   ok(gar.so === gar.marc && gar.txt, 'garantir passada com o plano aplicado conta só os tópicos do plano (não o edital inteiro)', JSON.stringify(gar));
   await page.evaluate(() => desfazerPlano()); await page.waitForTimeout(250);
-  const des2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); return { e, p, d, pd: Object.values(planoAtual().questoes).filter(v => v.p).length, ap: !!planoAplicado }; });
+  const des2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); return { e, p, d, pd: Object.values(planoAtual().questoes).filter(v => v.p).length, ap: !!planoAplicado, rev: mcRevDias(planoAtual()), h: planoAtual().horasSemana.join() }; });
   ok(await page.evaluate(() => !mcGarantirSoPlano() && mcCalcular().hs.info.reduce((a, x) => a + x.pend, 0) > 150), 'sem plano aplicado, a passada volta a cobrir o edital inteiro');
-  ok(des2.e === 0 && des2.p === 0 && des2.d === 0 && des2.pd === 0 && !des2.ap, 'PLANO_PCPE real: Desfazer devolve tudo ao vazio', JSON.stringify(des2));
+  ok(des2.e === 0 && des2.p === 0 && des2.d === 0 && des2.pd === 0 && !des2.ap && des2.rev === 3 && des2.h === '0,3,3,3,3,3,3', 'PLANO_PCPE real: Desfazer devolve tudo ao vazio', JSON.stringify(des2));
   ok(page.erros.length === 0, 'PLANO_PCPE real: sem erros de JavaScript', page.erros.join('|'));
   await page.close();
 

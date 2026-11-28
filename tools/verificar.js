@@ -66,7 +66,9 @@ const folhasEd = {}; { const cab = { 'NOÇÕES DE DIREITO – LEGISLAÇÃO ESTAD
   Object.entries(nums).forEach(([d, ns]) => { folhasEd[d] = new Set(ns.filter(n => !ns.some(o => o !== n && o.startsWith(n + '.')))); }); }
 const orfaos = PL ? Object.entries(PL.itens).flatMap(([d, it]) => Object.keys(it).filter(n => !folhasEd[d].has(n)).map(n => d + ' ' + n)) : ['sem plano'];
 ok(orfaos.length === 0, 'todo item do PLANO_PCPE existe como folha do edital', orfaos.join(', '));
-ok(/let SIM_META = \{\};/.test(html), 'SIM_META vazio (metas só depois dos primeiros simulados)');
+const ms = html.match(/let SIM_META = (\{.*?\});/); const META = ms ? JSON.parse(ms[1]) : {};
+ok(Object.keys(META).length === 10 && Object.values(META).every(x => [60, 65, 70, 75, 85].includes(x)), 'SIM_META com as 10 metas por nível (60, 65, 70, 75 ou 85%)', JSON.stringify(META));
+ok(PL && JSON.stringify(PL.horasSemana) === '[0,4,4,4,4,4,4]' && PL.garantir === true && PL.revisaoDias === 5, 'plano com 4 h/dia de segunda a sábado, garantir passada ligado e 5 dias de revisão final');
 ok(!/alertaEliminacao|calcularEliminacao|renderizarAlertaEliminacao/.test(html), 'sem alerta de eliminação');
 ok(/const SIM_MIN = 2;/.test(html) && /function confirmarMarcaPlano/.test(html) && /function adequarCicloAoSimulado/.test(html), 'trava branda, card Depois do simulado (mínimo de 2 simulados) e Adequar ciclo presentes');
 
