@@ -4031,6 +4031,12 @@
         pts: (Number.isFinite(q.q) ? q.q : 1) * MC_F_PESO[PESOS[q.p] ? q.p : 'medio'] };   // sem questões conta 1; sem peso conta como médio
     });
   }
+  // "Garantir passada": com o plano estratégico aplicado, vale só para os tópicos classificados por ele (não o edital inteiro)
+  const mcGarantirSoPlano = () => !!(planoAplicado && PLANO_PCPE && PLANO_PCPE.itens);
+  function mcPendPlano(d) {
+    const it = PLANO_PCPE.itens[d.id] || {};
+    return d.folhas.filter(n => !n.concluido && it[numeroEdital(n.nome)]).length;
+  }
   function mcNecessidade(d) {
     const pend = d.folhas.filter(n => !n.concluido);
     if (!pend.length) return { nec: 0.5, pend: 0 };
@@ -4057,7 +4063,8 @@
     return base;
   }
   function mcHorasSugeridas(discs, H, p) {
-    const info = discs.map(d => { const n = mcNecessidade(d); return { ...n, pontos: d.pts, w: d.pts * n.nec, need: n.pend * p.tempoTopico / 60 }; });
+    const soPlano = mcGarantirSoPlano();
+    const info = discs.map(d => { const n = mcNecessidade(d); return { ...n, pontos: d.pts, w: d.pts * n.nec, need: (soPlano ? mcPendPlano(d) : n.pend) * p.tempoTopico / 60 }; });
     const sw = info.reduce((a, x) => a + x.w, 0), sn = info.reduce((a, x) => a + x.need, 0);
     let alvo;
     if (p.garantir && sn <= H) alvo = info.map(x => x.need + (H - sn) * (sw ? x.w / sw : 1 / info.length));
@@ -4180,9 +4187,9 @@
         <span class="v so-g">${mcPts(x.pontos)} <small>pts</small></span><span class="v"><span class="mc-rm">Sugerido</span>${mcH(x.sug)} h</span>${mcStp('d', d.id, mcH(R.horas[i]) + ' h', 'horas de ' + esc(d.curto), R.horas[i] <= 0)}</div>`; }).join('');
     const dif = Math.round((R.H - R.dist) * 2) / 2;
     const notaSim = R.p.ajustesSim ? `<div class="mc-aviso ok" role="status"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span>Horas sugeridas pelo simulado <b>${esc(R.p.ajustesSim.rotulo)}</b>${R.p.ajustesSim.data ? ' (' + formatarDataBR(R.p.ajustesSim.data) + ')' : ''}. Confira e use o ciclo. "Restaurar sugestão" volta ao cálculo do plano.</span></div>` : '';
-    return `${notaSim}<label class="mc-chk"><input type="checkbox" ${R.p.garantir ? 'checked' : ''} data-mcch="gar"><span>Garantir uma passada completa no edital<small>Primeiro reserva o tempo para ver todos os tópicos pendentes; o resto vai para o que mais cai e para as suas lacunas.</small></span></label>
+    return `${notaSim}<label class="mc-chk"><input type="checkbox" ${R.p.garantir ? 'checked' : ''} data-mcch="gar"><span>${mcGarantirSoPlano() ? 'Garantir uma passada nos tópicos do plano estratégico' : 'Garantir uma passada completa no edital'}<small>Primeiro reserva o tempo para ver todos os tópicos pendentes; o resto vai para o que mais cai e para as suas lacunas.</small></span></label>
       <div class="mc-linha"><span class="mc-pil">Tempo médio por tópico</span>${mcStp('tt', 't', R.p.tempoTopico + ' min', 'tempo médio por tópico', R.p.tempoTopico <= 15)}${Object.keys(R.p.ajustes).length ? '<button type="button" class="mc-btn" data-mc="restaurar" data-k="r">Restaurar sugestão</button>' : ''}</div>
-      ${R.hs.falta ? `<div class="mc-aviso ruim">Faltam <b>${mcH(R.hs.falta)} h</b> para ver o edital inteiro até a prova. Aumente as horas por dia, o período ou diminua o tempo por tópico.</div>` : ''}
+      ${R.hs.falta ? `<div class="mc-aviso ruim">Faltam <b>${mcH(R.hs.falta)} h</b> para ver ${mcGarantirSoPlano() ? 'os tópicos do plano' : 'o edital inteiro'} até a prova. Aumente as horas por dia, o período ou diminua o tempo por tópico.</div>` : ''}
       <div class="mc-tab"><div class="mc-lin hd cab" aria-hidden="true"><span>Disciplina</span><span class="v so-g">Pontos</span><span class="v">Sugerido</span><span style="text-align:center">Horas</span></div>${linhas}</div>
       <div class="mc-tot"><span>Necessidade: peso dos tópicos, diagnóstico e estrela.</span><span>Distribuídas: <b>${mcH(R.dist)} h</b> de ${mcH(R.H)} h</span></div>
       ${dif ? `<div class="mc-aviso">${dif > 0 ? `Sobram <b>${mcH(dif)} h</b> sem disciplina.` : `Passou <b>${mcH(-dif)} h</b> do que você tem.`}<button type="button" class="mc-btn" data-mc="redist" data-k="r">Redistribuir o restante</button></div>` : ''}`;

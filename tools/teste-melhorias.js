@@ -287,8 +287,11 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
   const ap2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); const pd = Object.fromEntries(Object.entries(planoAtual().questoes).map(([k, v]) => [k, v.p])); return { e, p, d, pd, h: JSON.stringify({ h: planoAtual().horasSemana, g: planoAtual().garantir }), sim: simulados.length }; });
   ok(ap2.e === esperado.e && ap2.p === esperado.p && ap2.d === esperado.d, 'PLANO_PCPE real: marca exatamente as estrelas, pesos e diagnósticos da proposta', JSON.stringify({ e: ap2.e, p: ap2.p, d: ap2.d }));
   ok(ap2.pd.portugues === 'alto' && ap2.pd.constitucional === 'baixo' && ap2.pd.informatica === 'medio' && ap2.h === estadoAntes && ap2.sim === 0, 'PLANO_PCPE real: peso por disciplina aplicado; horas, garantir passada e simulados intocados', JSON.stringify(ap2.pd));
+  const gar = await page.evaluate(() => { const R = mcCalcular(), tp = R.p.tempoTopico; const so = R.hs.info.reduce((a, x) => a + x.need, 0) * 60 / tp; const marc = Object.values(PLANO_PCPE.itens).reduce((a, o) => a + Object.keys(o).length, 0); return { so: Math.round(so), marc, txt: mcSecDisc(R).includes('tópicos do plano estratégico') }; });
+  ok(gar.so === gar.marc && gar.txt, 'garantir passada com o plano aplicado conta só os tópicos do plano (não o edital inteiro)', JSON.stringify(gar));
   await page.evaluate(() => desfazerPlano()); await page.waitForTimeout(250);
   const des2 = await page.evaluate(() => { let e = 0, p = 0, d = 0; meusDados.forEach(x => percorrerNos(x.topicos, n => { if (n.estrela) e++; if (n.peso) p++; if (n.diagnostico) d++; })); return { e, p, d, pd: Object.values(planoAtual().questoes).filter(v => v.p).length, ap: !!planoAplicado }; });
+  ok(await page.evaluate(() => !mcGarantirSoPlano() && mcCalcular().hs.info.reduce((a, x) => a + x.pend, 0) > 150), 'sem plano aplicado, a passada volta a cobrir o edital inteiro');
   ok(des2.e === 0 && des2.p === 0 && des2.d === 0 && des2.pd === 0 && !des2.ap, 'PLANO_PCPE real: Desfazer devolve tudo ao vazio', JSON.stringify(des2));
   ok(page.erros.length === 0, 'PLANO_PCPE real: sem erros de JavaScript', page.erros.join('|'));
   await page.close();
