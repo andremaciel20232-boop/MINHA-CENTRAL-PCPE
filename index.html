@@ -420,6 +420,8 @@
     .cr-bl-a .sel-gatilho { width: auto; max-width: 16rem; min-height: 44px; }
     .cr-min { width: 68px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-panel); color: var(--text-primary); text-align: center; font-weight: 700; }
     .cr-add { justify-self: start; }
+    .cr-est { font-weight: 800; color: var(--ms-feito-t); margin-right: 4px; } .cr-plan, .cr-orig { display: block; font-size: 12px; color: var(--text-secondary); } .cr-plan { margin-top: 2px; }
+    .cr-rod { flex: 1 1 100%; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card); } .cr-rod > summary { min-height: 44px; display: flex; align-items: center; padding: 0 12px; cursor: pointer; font-size: 13px; color: var(--text-secondary); } .cr-rod > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; } .cr-rod ul { margin: 0; padding: 4px 14px 12px 30px; font-size: 13px; color: var(--text-secondary); display: grid; gap: 4px; } .cr-rod li b { color: var(--text-primary); }
     .cr-hist { display: flex; gap: 8px; flex-wrap: wrap; } .cr-hist span { padding: 8px 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-card); font-size: 13px; color: var(--text-secondary); } .cr-hist b { color: var(--text-primary); }
     /* Fase 2: tópico sugerido e previsão no seu ritmo */
     .cr-sug { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: var(--ms-acento-t); margin-right: 4px; white-space: nowrap; }
@@ -2821,7 +2823,7 @@
 
     const blocoCron = sessoes.map(s => {
       const d = meusDados.find(x => x.id === s.disc);
-      const { node } = getNodeRef(s.disc, s.topicoId);
+      const { node: nodePlan } = getNodeRef(s.disc, s.topicoId), estN = s.feita && s.estudado ? getNodeRef(s.disc, s.estudado.topicoId).node : null, node = estN || nodePlan;
       const parcial = s.feita && s.parcial;
       const agora = !s.feita && s.id === agoraId;
       const tag = parcial ? `<span class="selo-parcial">Parcial · ${s.parcial.estudadoMin}/${s.min} min</span>` : agora ? '<span class="ms-tag">Agora</span>' : '';
@@ -2836,7 +2838,7 @@
           <div class="ms-corpo">
             ${tag}
             <p class="ms-nome">${esc(d ? d.nome : '—')}</p>
-            <p class="ms-det">${node ? esc(node.nome) : 'Disciplina inteira'} · ${s.min} min</p>
+            <p class="ms-det">${estN ? 'Estudado: ' : ''}${node ? esc(node.nome) : 'Disciplina inteira'} · ${s.min} min</p>
             ${node ? marcasHTML(node) : resumoDisciplinaHTML(s.disc)}
             ${mini}
           </div>
@@ -3265,17 +3267,25 @@
     const s = dia && dia.sessoes.find(x => x.id === sid);
     if (!s) return;
     s.feita = !s.feita;
+    // guarda qual tópico foi estudado neste bloco (para não perder isso quando ele fica verde)
+    if (!s.feita) delete s.estudado;
+    else if (!s.estudado && !s.topicoId) { const sg = sugestoesDia(dia, s.id)[s.id]; if (sg) s.estudado = { topicoId: sg.id, data: hojeISO(), origem: 'sugerido' }; }
     delete s.parcial;   // marcar/desmarcar à mão deixa a sessão inteira (a pendência, se houver, continua no painel)
     if (diaIdx === cronograma.diaAtual && dia.sessoes.length && dia.sessoes.every(x => x.feita)) avancarDia();
     salvarTudo();
   }
   function avancarDia() {
     cronograma.diaAtual++;
+    // letra/dia que já foi adiantado por inteiro não trava o ciclo: segue para a próxima
+    if (cronograma.diaAtual < cronograma.dias.length && diaCompleto(cronograma.dias[cronograma.diaAtual])) { avancarDia(); return; }
     if (cronograma.diaAtual >= cronograma.dias.length) {
-      cronograma.historico.push({ rodada: cronograma.rodada, concluidaEm: hojeISO() });
+      cronograma.historico.push({ rodada: cronograma.rodada, concluidaEm: hojeISO(), blocos: cronograma.dias.flatMap(d => d.sessoes.map(s => {
+        const id = (s.estudado && s.estudado.topicoId) || s.topicoId, { node } = getNodeRef(s.disc, id), disc = meusDados.find(x => x.id === s.disc);
+        return { dia: d.nome, disc: s.disc, discNome: disc ? disc.nome : '', topicoId: id || '', topico: node ? node.nome : '', min: s.min, ...(s.parcial ? { parcialMin: s.parcial.estudadoMin } : {}) };
+      })) });
       cronograma.rodada++;
       cronograma.diaAtual = 0;
-      cronograma.dias.forEach(d => d.sessoes.forEach(s => { s.feita = false; delete s.parcial; }));
+      cronograma.dias.forEach(d => d.sessoes.forEach(s => { s.feita = false; delete s.parcial; delete s.estudado; }));
     }
   }
   function pularDia() {
@@ -3383,12 +3393,14 @@
     return l.map(x => x.n);
   }
   // sugestão de cada bloco sem tópico (e não feito) da letra/dia; a mesma disciplina não repete tópico na letra
-  function sugestoesDia(dia) {
+  function sugestoesDia(dia, incluirId, evitar) {
     const out = {}, usados = {}, cache = {};
     if (!dia) return out;
-    dia.sessoes.forEach(s => { if (s.topicoId && !s.feita) (usados[s.disc] = usados[s.disc] || new Set()).add(String(s.topicoId)); });
+    if (evitar) Object.entries(evitar).forEach(([disc, ids]) => { usados[disc] = new Set([...ids].map(String)); });   // evitar: tópicos que a letra atual já sugere (bloco adiantado)
+    const aberta = s => !s.feita || s.id === incluirId;   // incluirId: bloco que acabou de ser marcado, ainda conta como aberto
+    dia.sessoes.forEach(s => { if (s.topicoId && aberta(s)) (usados[s.disc] = usados[s.disc] || new Set()).add(String(s.topicoId)); });
     dia.sessoes.forEach(s => {
-      if (s.topicoId || s.feita) return;
+      if (s.topicoId || !aberta(s)) return;
       const r = cache[s.disc] || (cache[s.disc] = rankingTopicosDisc(s.disc)), u = usados[s.disc] || (usados[s.disc] = new Set());
       const n = r.find(x => !u.has(String(x.id))) || r[0];
       if (n) { u.add(String(n.id)); out[s.id] = n; }
@@ -3399,8 +3411,12 @@
   function blocoCronHTML(s, i, atual, proxId, sug) {
     const d = meusDados.find(x => x.id === s.disc), nomeD = esc(d ? d.nome : '—'), { node } = getNodeRef(s.disc, s.topicoId);
     const parcial = s.feita && s.parcial, prox = atual && s.id === proxId, emCurso = cronEmCurso(i, s), v = vocabCron();
-    const sn = !node && !s.feita && !cronEditando && sug ? sug : null, nd = node || sn;
-    const topico = nd ? (sn ? SUG_SELO : '') + esc(nd.nome) : 'Disciplina inteira';
+    const sn = !node && !s.feita && !cronEditando && sug ? sug : null;
+    const est = s.feita && s.estudado ? getNodeRef(s.disc, s.estudado.topicoId).node : null, nd = est || node || sn;
+    const origemTxt = { sugerido: 'marcado conforme o sugerido', cronometro: 'registrado pelo cronômetro', escolhido: 'ajustado por você' };
+    const planejado = est && node && node.id !== est.id ? `<span class="cr-plan">Planejado: ${esc(node.nome)}</span>` : '';
+    const topico = est ? `<span class="cr-est">Estudado:</span> ${esc(est.nome)}${planejado}<span class="cr-orig">${origemTxt[s.estudado.origem] || ''}</span>`
+      : nd ? (sn ? SUG_SELO : '') + esc(nd.nome) : (s.feita && !cronEditando ? 'Disciplina inteira (tópico não registrado)' : 'Disciplina inteira');
     const marcas = nd ? `<span class="marcas">${badgeEstrelaHTML(nd)}${pesoBadgeHTML(nd)}${diagnosticoBadgeHTML(nd)}${sn && noEmEstudo(sn) ? '<span class="edt-em">em estudo</span>' : ''}</span>` : `<span class="resumo-disc">${resumoDisciplinaTexto(s.disc)}</span>`;
     const tags = parcial ? `<span class="selo-parcial">Parcial · ${s.parcial.estudadoMin}/${s.min} min</span>` : s.feita ? `<span class="cr-tg ok">${v.feito}</span>` : prox ? '<span class="cr-tg prox">Próximo</span>' : '';
     let acao = '';
@@ -3411,10 +3427,11 @@
         <button type="button" class="cr-q" onclick="moverSessao(${i}, ${s.id}, 1)" aria-label="Descer ${nomeD}" title="Descer"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button>
         <button type="button" class="cr-q perigo" onclick="removerSessao(${i}, ${s.id})" aria-label="Remover ${nomeD}" title="Remover"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>`;
     } else if (parcial) acao = `<span class="cr-falta">Faltam ${Math.max(0, s.min - s.parcial.estudadoMin)} min</span>`;
-    else if (atual && !s.feita) acao = emCurso
+    else if (!s.feita) acao = emCurso
       ? `<button type="button" class="cr-ini parar" onclick="alternarIniciarParar()"><i class="fa-solid fa-stop" aria-hidden="true"></i> Parar</button>`
       : (sn ? `<button type="button" class="cr-troca" onclick="abrirSeletorSessao(${i}, ${s.id})" aria-haspopup="dialog" aria-label="Trocar o tópico sugerido de ${nomeD}">Trocar</button>` : '')
-        + `<button type="button" class="cr-ini${prox ? ' pri' : ''}" onclick="iniciarSessaoCron(${i}, ${s.id})" aria-label="Iniciar ${nomeD}"><i class="fa-solid fa-play" aria-hidden="true"></i> Iniciar</button>`;
+        + `<button type="button" class="cr-ini${prox ? ' pri' : ''}" onclick="iniciarSessaoCron(${i}, ${s.id})" aria-label="${atual ? 'Iniciar' : 'Iniciar, adiantando um bloco de outra letra:'} ${nomeD}"><i class="fa-solid fa-play" aria-hidden="true"></i> Iniciar</button>`;
+    if (!cronEditando && s.feita) acao += `<button type="button" class="cr-troca" onclick="abrirSeletorEstudado(${i}, ${s.id})" aria-haspopup="dialog" aria-label="${est || node ? 'Ajustar' : 'Informar'} o tópico estudado em ${nomeD}">${est || node ? 'Ajustar' : 'Informar tópico'}</button>`;
     return `<div class="cr-bl ses-cron ${parcial ? 'parcial sessao-parcial' : s.feita ? 'feito sessao-concluida' : ''} ${prox ? 'prox' : ''}">
         <label class="cr-ck chk-toque"><input type="checkbox" ${s.feita ? 'checked' : ''} onchange="alternarSessao(${i}, ${s.id})" aria-label="${v.ses === 'bloco' ? 'Bloco' : 'Sessão'} feito: ${nomeD}"></label>
         <div class="cr-bl-c"><span class="cr-bl-d">${nomeD}</span><span class="cr-bl-t">${topico}</span><span class="cr-bl-m">${tags}${marcas}${cronEditando ? '' : `<span class="cr-bl-min">${s.min} min</span>`}</span></div>
@@ -3468,7 +3485,7 @@
     const planTot = R.H * 60, planoDia = planTot / diasRest, realTot = ritmo * diasRest, razao = ritmo / planoDia;
     const minFecha = R.c.todas && Number.isFinite(R.fecha) ? R.fecha * R.c.cicloMin : Infinity;
     const diasFecha = ritmo > 0 && Number.isFinite(minFecha) ? Math.ceil(minFecha / ritmo) : Infinity;
-    return { jan, ritmo, planoDia, planTot, realTot, diasRest, revIni: R.revIni, final: p.revisaoFinal ? 'a revisão final' : 'a prova', concluido: R.fecha === 0,
+    return { jan, ritmo, planoDia, planTot, realTot, diasRest, revIni: R.revIni, final: mcRevDias(p) > 0 ? 'a revisão final' : 'a prova', concluido: R.fecha === 0,
       fechaReal: diasFecha <= diasRest ? mcAdd(hoje, diasFecha) : null, fechaPlano: R.dataFecha,
       estado: razao >= 1.05 ? 'ok' : razao >= 0.9 ? 'ritmo' : 'ruim', porDia: Math.max(0, Math.ceil((planTot - realTot) / diasRest)) };
   }
@@ -3505,7 +3522,9 @@
     const rt = ritmoCronHTML(), er = document.getElementById('cron-ritmo'); er.innerHTML = rt; er.hidden = !rt;
     document.getElementById('cron-dias').innerHTML = cronograma.dias.map((d, i) => diaHTML(d, i)).join('');
     document.getElementById('cron-historico').innerHTML = cronograma.historico.length
-      ? cronograma.historico.slice().reverse().map(h => `<span><b>Rodada ${h.rodada}</b> · concluída em ${formatarDataBR(h.concluidaEm)}</span>`).join('')
+      ? cronograma.historico.slice().reverse().map(h => h.blocos && h.blocos.length
+        ? `<details class="cr-rod"><summary><b>Rodada ${h.rodada}</b> · concluída em ${formatarDataBR(h.concluidaEm)} · ${h.blocos.length} blocos</summary><ul>${h.blocos.map(b => `<li><b>${esc(b.dia)}</b> · ${esc(b.discNome)}: ${b.topico ? esc(b.topico) : 'disciplina inteira'} · ${b.min} min${b.parcialMin ? ` (parcial: ${b.parcialMin} min)` : ''}</li>`).join('')}</ul></details>`
+        : `<span><b>Rodada ${h.rodada}</b> · concluída em ${formatarDataBR(h.concluidaEm)}</span>`).join('')
       : '<p class="cr-vazio">Nenhuma rodada concluída ainda.</p>';
   }
 
@@ -3534,13 +3553,14 @@
   const mcMin = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h${r ? String(r).padStart(2, '0') : ''}` : `${r} min`; };
 
   function planoPadrao() {
-    return { questoes: {}, horasSemana: [0, 3, 3, 3, 3, 3, 3], inicio: null, fim: '', revisaoFinal: true, descanso: [], garantir: true, tempoTopico: 60,
+    return { questoes: {}, horasSemana: [0, 3, 3, 3, 3, 3, 3], inicio: null, fim: '', revisaoFinal: true, revisaoDias: 3, descanso: [], garantir: true, tempoTopico: 60,
       ajustes: {}, letrasModo: 'auto', letrasFixo: 3, bloco: null, outro: 50 };
   }
   // completa o rascunho no próprio objeto (sem trocar a referência)
   function planoAtual() {
     if (!cronograma.plano || typeof cronograma.plano !== 'object') cronograma.plano = planoPadrao();
     const p = cronograma.plano, pad = planoPadrao();
+    if (!('revisaoDias' in p)) p.revisaoDias = p.revisaoFinal === false ? 0 : 7;   // plano que já existia: mantém o comportamento de antes (sim = 7 dias, não = 0)
     for (const k of Object.keys(pad)) if (!(k in p)) p[k] = pad[k];
     if (!Array.isArray(p.horasSemana) || p.horasSemana.length !== 7) p.horasSemana = pad.horasSemana;
     if (!Array.isArray(p.descanso)) p.descanso = [];
@@ -3551,6 +3571,8 @@
   }
   // rascunho: grava sem redesenhar a plataforma inteira
   function salvarPlano() { if (!gravacaoBloqueada) localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoAtual())); }
+  // dias reservados para a revisão final (0 a 14), fora do ciclo; plano antigo: sim = 7 dias, não = 0
+  const mcRevDias = p => Number.isFinite(p.revisaoDias) ? Math.max(0, Math.min(14, Math.round(p.revisaoDias))) : (p.revisaoFinal === false ? 0 : 7);
   function mcInicio(p) { const h = hojeISO(); return p.inicio && p.inicio > h ? p.inicio : h; }
   function mcDisciplinas(p) {
     return meusDados.map((d, i) => {
@@ -3568,7 +3590,7 @@
     return { nec: Math.min(2, Math.max(0.5, soma / pend.length)), pend: pend.length };   // limitada entre 0,5 e 2
   }
   function mcDiasDeEstudo(p) {
-    const ini = mcInicio(p), fim = p.fim, revIni = p.revisaoFinal ? mcAdd(fim, -7) : fim, desc = new Set(p.descanso), dias = [];
+    const ini = mcInicio(p), fim = p.fim, revIni = mcRevDias(p) > 0 ? mcAdd(fim, -mcRevDias(p)) : fim, desc = new Set(p.descanso), dias = [];
     for (let s = ini; s < fim; s = mcAdd(s, 1)) {
       if (s >= revIni || desc.has(s)) continue;
       const h = p.horasSemana[mcS2d(s).getDay()] || 0;
@@ -3686,7 +3708,7 @@
       let cls = 'mc-dia', rot = '', clic = false;
       if (!dentro) cls += ' fora';
       else if (s === R.fim) { cls += ' prova'; rot = ', dia da prova'; }
-      else if (R.p.revisaoFinal && s >= R.revIni) { cls += ' rev'; rot = ', revisão final'; }
+      else if (mcRevDias(R.p) > 0 && s >= R.revIni) { cls += ' rev'; rot = ', revisão final'; }
       else if (desc.has(s)) { cls += ' desc'; rot = ', descanso (toque para tirar)'; clic = true; }
       else if (!R.p.horasSemana[new Date(y, m - 1, d).getDay()]) { cls += ' folga'; rot = ', folga fixa'; }
       else { rot = ', estudo (toque para marcar descanso)'; clic = true; }
@@ -3696,11 +3718,11 @@
     const ant = mcUI.mes > R.ini.slice(0, 7), prox = mcUI.mes < R.fim.slice(0, 7);
     return `<div class="mc-cal"><div class="mc-cal-cab"><button type="button" class="mc-passo" data-mc="mes" data-k="m" data-d="-1" aria-label="Mês anterior" ${ant ? '' : 'disabled'}>‹</button><b aria-live="polite">${MC_MESES[m - 1]} ${y}</b><button type="button" class="mc-passo" data-mc="mes" data-k="m" data-d="1" aria-label="Próximo mês" ${prox ? '' : 'disabled'}>›</button></div>
       <div class="mc-cal-g" role="group" aria-label="Dias de ${MC_MESES[m - 1]}">${MC_DSEM.map(x => `<span class="ds" aria-hidden="true">${x[0]}</span>`).join('')}${cel.join('')}</div>
-      <div class="mc-leg"><span><i></i>Estudo</span><span><i class="folga"></i>Folga fixa</span><span><i class="desc"></i>Descanso marcado</span>${R.p.revisaoFinal ? '<span><i class="rev"></i>Revisão final</span>' : ''}<span><i class="prova"></i>Prova</span></div></div>`;
+      <div class="mc-leg"><span><i></i>Estudo</span><span><i class="folga"></i>Folga fixa</span><span><i class="desc"></i>Descanso marcado</span>${mcRevDias(R.p) > 0 ? '<span><i class="rev"></i>Revisão final</span>' : ''}<span><i class="prova"></i>Prova</span></div></div>`;
   }
   function mcSecPeriodo(R) {
     return `<div class="mc-datas"><label>Começa em<input type="date" value="${R.ini}" min="${hojeISO()}" data-mcch="inicio"></label><label>Prova em<input type="date" value="${R.fim}" min="${R.ini}" data-mcch="fim"></label></div>
-      <label class="mc-chk"><input type="checkbox" ${R.p.revisaoFinal ? 'checked' : ''} data-mcch="rev"><span>Reservar a última semana para revisão geral<small>${R.p.revisaoFinal ? `De ${mcBRc(R.revIni)} a ${mcBRc(mcAdd(R.fim, -1))}, fora do ciclo.` : 'Desligado: o ciclo vai até a véspera da prova.'}</small></span></label>
+      <div class="mc-linha"><span class="mc-pil">Dias de revisão final</span>${mcStp('rv', 'x', mcRevDias(R.p) + (mcRevDias(R.p) === 1 ? ' dia' : ' dias'), 'dias de revisão final', mcRevDias(R.p) <= 0)}<small class="text-sec" style="flex:1 1 220px">${mcRevDias(R.p) > 0 ? `De ${mcBRc(R.revIni)} a ${mcBRc(mcAdd(R.fim, -1))}, fora do ciclo.` : '0: o ciclo vai até a véspera da prova.'}</small></div>
       ${mcCalendario(R)}
       <div class="mc-pilulas"><span class="mc-pil"><b>${R.dias.length}</b> dias de estudo</span><span class="mc-pil"><b>${mcH(R.H)} h</b> disponíveis</span><span class="mc-pil"><b>${R.p.descanso.filter(s => s >= R.ini && s < R.fim).length}</b> descansos marcados</span></div>`;
   }
@@ -3725,7 +3747,7 @@
       + `<button type="button" class="mc-opc" data-mc="bloco" data-k="outro" aria-pressed="${outro}">Outro</button>${outro ? `<input class="mc-outro" type="number" min="15" max="180" step="5" value="${R.bloco}" data-mcch="outro" aria-label="Minutos do bloco"> <span>min</span>` : ''}`;
     const aviso = !R.H ? '<div class="mc-aviso ruim">Sem horas de estudo no período. Ajuste as horas por dia ou as datas.</div>'
       : !c.todas ? `<div class="mc-aviso ruim">Com ${R.bloco} min e ${c.L} letras, nem todas as disciplinas entram em cada ciclo. Use um bloco menor ou mais letras.</div>`
-      : R.cabe ? `<div class="mc-aviso ok">Fecha o edital no <b>ciclo ${R.fecha}</b> (≈ ${mcBR(R.dataFecha)}) e ainda sobram <b>${c.nCiclos - R.fecha} ciclos</b> para revisar${R.p.revisaoFinal ? ` antes de ${mcBRc(R.revIni)}` : ''}.</div>`
+      : R.cabe ? `<div class="mc-aviso ok">Fecha o edital no <b>ciclo ${R.fecha}</b> (≈ ${mcBR(R.dataFecha)}) e ainda sobram <b>${c.nCiclos - R.fecha} ciclos</b> para revisar${mcRevDias(R.p) > 0 ? ` antes de ${mcBRc(R.revIni)}` : ''}.</div>`
       : `<div class="mc-aviso ruim">Com bloco de ${R.bloco} min o edital <b>não fecha</b> até a prova: precisaria de ${R.fecha} ciclos e cabem ${c.nCiclos}.${R.bs.ok && R.bs.b !== R.bloco ? ` O bloco sugerido (${sug} min) fecha.` : ' Aumente as horas ou o período.'}</div>`;
     const fita = `<div class="mc-fita" aria-label="Fila de blocos por letra">${c.letras.map((l, i) => `<div class="mc-letra"><b aria-label="Letra ${letraDoIndice(i)}">${letraDoIndice(i)}</b><div class="mc-blocos">${l.map(k => `<span class="mc-bl" style="--c:${R.discs[k].cor}">${esc(R.discs[k].curto)}<small>${R.bloco} min</small></span>`).join('')}</div><span>${mcMin(l.length * R.bloco)}</span></div>`).join('')}</div>`;
     const tab = `<div class="mc-rt"><div class="mc-rt-l cab" aria-hidden="true"><span>Disciplina</span><span class="v">Blocos</span><span class="v so-g">Por ciclo</span><span class="v">Até a prova</span><span class="v so-g">Voltas</span></div>${R.discs.map((d, i) => { const tot = c.slots[i] * R.bloco * c.nCiclos / 60, need = R.hs.info[i].need, v = need ? tot / need : 0;
@@ -3790,6 +3812,7 @@
     if (a === 'ok') { if (mcAplicar(R0())) { mcUI.confirma = false; mcUI.feito = true; renderizarMontarCiclo(); const f = document.querySelector('#cron-montar [data-mc="voltar"].pri'); if (f) f.focus({ preventScroll: true }); } return; }
     if (a === 'mes') { const [y, m] = mcUI.mes.split('-').map(Number), x = new Date(y, m - 1 + d, 1); mcUI.mes = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; renderizarMontarCiclo(); return; }
     if (a === 'q' || a === 'peso') { const di = mcDisciplinas(p).find(x => x.id === k); if (!di) return; const novo = (MC_PESOS[d - 1] || [''])[0]; p.questoes[k] = a === 'q' ? { q: Math.max(0, Math.min(200, (di.q === null ? 0 : di.q) + d)), p: di.p } : { q: di.q, p: di.p === novo ? '' : novo }; }
+    else if (a === 'rv') { p.revisaoDias = Math.max(0, Math.min(14, mcRevDias(p) + d)); p.revisaoFinal = p.revisaoDias > 0; }
     else if (a === 'h') p.horasSemana[+k] = Math.max(0, Math.min(16, (p.horasSemana[+k] || 0) + d * 0.5));
     else if (a === 'tt') p.tempoTopico = Math.max(15, Math.min(240, p.tempoTopico + d * 15));
     else if (a === 'd') { const R = R0(), i = R.discs.findIndex(x => x.id === k); if (i < 0) return; p.ajustes[k] = Math.max(0, R.horas[i] + d * 0.5); }
@@ -3814,7 +3837,6 @@
     const a = i.dataset.mcch, p = planoAtual();
     if (a === 'inicio') { if (i.value) { p.inicio = i.value; if (p.fim && p.fim <= p.inicio) p.fim = mcAdd(p.inicio, 1); mcUI.mes = mcInicio(p).slice(0, 7); } }
     else if (a === 'fim') { if (i.value && i.value > mcInicio(p)) { p.fim = i.value; preferencias.dataProva = i.value; atualizarContagemProva(); } }
-    else if (a === 'rev') p.revisaoFinal = i.checked;
     else if (a === 'gar') { p.garantir = i.checked; p.ajustes = {}; }
     else if (a === 'outro') { const n = parseInt(i.value, 10); if (n > 0) p.outro = Math.max(15, Math.min(180, n)); }
     else return;
@@ -4580,7 +4602,13 @@
     document.getElementById('timer-disc').value = s.disc;
     popularTopicosTimer();
     // sem tópico fixo no bloco, o cronômetro abre com o tópico sugerido (dá para trocar lá)
-    const alvo = s.topicoId || ((sugestoesDia(dia)[s.id] || {}).id || '');
+    // bloco de outra letra (adiantado): não repete o tópico que a letra atual já sugere ou fixou para a mesma disciplina
+    let evitar = null;
+    if (diaIdx !== cronograma.diaAtual && !s.topicoId) {
+      const atual = diaAtualObj(); evitar = {};
+      if (atual) { const sg = sugestoesDia(atual); atual.sessoes.forEach(x => { if (x.feita) return; const id = x.topicoId || (sg[x.id] || {}).id; if (id) (evitar[x.disc] = evitar[x.disc] || new Set()).add(String(id)); }); }
+    }
+    const alvo = s.topicoId || ((sugestoesDia(dia, undefined, evitar)[s.id] || {}).id || '');
     if (alvo) document.getElementById('timer-topico').value = alvo;
     // a meta e o alarme vêm da duração planejada da própria sessão
     timerMetaPreparadaMin = s.min;
@@ -4635,9 +4663,11 @@
         if (minutos < s.min) {
           // Sessão abaixo da meta: parcialmente concluída + pendência real no painel
           if (confirm(`Esta sessão era de ${s.min} min e você estudou ${minutos} min. Deseja marcar como parcialmente concluída?`)) {
+            s.estudado = { topicoId: nodeId, data: hoje, origem: 'cronometro' };
             marcarSessaoParcial(sessao.diaIdx, s, minutos, dId, nodeId);
           }
         } else if (confirm('Marcar esta sessão do cronograma como concluída?')) {
+          s.estudado = { topicoId: nodeId, data: hoje, origem: 'cronometro' };
           alternarSessao(sessao.diaIdx, sessao.sid);
         }
       }
@@ -6002,6 +6032,13 @@
     if (!s) return;
     abrirSeletorTopico({ lerDisc: () => s.disc, lerTopico: () => s.topicoId || '', fixarDisc: true, vazio: { valor: '', rotulo: 'Disciplina inteira' }, discVazio: null,
       aplicar: (d, t) => editarTopicoSessao(diaIdx, sid, t) });
+  }
+  // Depois de concluído, o bloco guarda o tópico que foi de fato estudado; aqui dá para corrigir ou informar.
+  function abrirSeletorEstudado(diaIdx, sid) {
+    const dia = cronograma.dias[diaIdx], s = dia && dia.sessoes.find(x => x.id === sid);
+    if (!s) return;
+    abrirSeletorTopico({ lerDisc: () => s.disc, lerTopico: () => (s.estudado && s.estudado.topicoId) || s.topicoId || '', fixarDisc: true, vazio: { valor: '', rotulo: s.topicoId ? 'Voltar ao tópico planejado' : 'Disciplina inteira (sem tópico)' }, discVazio: null,
+      aplicar: (d, t) => { if (t && t !== s.topicoId) s.estudado = { topicoId: t, data: (s.estudado && s.estudado.data) || hojeISO(), origem: 'escolhido' }; else delete s.estudado; salvarTudo(); } });
   }
   function iniciarSeletoresDeTopico() {
     vincularSeletor({ disc: 'plano-disc', top: 'plano-topico', vazio: { valor: '', rotulo: 'Tópico (opcional)' }, discVazio: 'Sem disciplina', span: 'span 2' });
