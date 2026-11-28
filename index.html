@@ -2887,7 +2887,7 @@
       return;
     }
     const pv = planoPreview(), totalFaltam = pv.reduce((a, r) => a + r.faltam.length, 0);
-    const p = cronograma.plano || {}, hs = Array.isArray(p.horasSemana) ? p.horasSemana : [0, 3, 3, 3, 3, 3, 3], somaH = a => a.reduce((x, y) => x + y, 0);
+    const p = planoAtual(), hs = p.horasSemana, somaH = a => a.reduce((x, y) => x + y, 0);   // planoAtual(): com os padrões, mesmo sem ciclo salvo
     const novasHoras = Array.isArray(PLANO_PCPE.horasSemana) && PLANO_PCPE.horasSemana.length === 7 ? PLANO_PCPE.horasSemana : hs;
     el.innerHTML = `<p class="text-sm text-sec">Aplica o plano montado a partir dos seus arquivos: peso por disciplina, horas por semana e estrela, peso e diagnóstico dos tópicos. <b>Só preenche o que estiver vazio nos tópicos</b>; nada do que você já marcou é sobrescrito. Antes de aplicar, é baixada uma cópia de segurança, e dá para desfazer depois. O Cronograma não muda sozinho.</p>
       <div class="pl-sec"><h4>Montar ciclo</h4>
