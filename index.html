@@ -1015,6 +1015,7 @@
         <button type="button" onclick="navigate('revisoes')" id="nav-revisoes" class="lat-it" style="--li:var(--li-rev);--lb:var(--lb-rev)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span><span class="lat-nm"><span class="nav-longo">Pendências e Revisões</span><span class="nav-curto">Revisões</span></span><span class="lat-cont" id="lat-cont-revisoes" hidden></span></button>
         <button type="button" onclick="navigate('erros')" id="nav-erros" class="lat-it" style="--li:var(--li-erros);--lb:var(--lb-erros)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-book-bookmark"></i></span><span class="lat-nm"><span class="nav-longo">Caderno de Erros</span><span class="nav-curto">Erros</span></span></button>
         <button type="button" onclick="navigate('favoritos')" id="nav-favoritos" class="lat-it" style="--li:var(--li-fav);--lb:var(--lb-fav)"><span class="lat-ic" aria-hidden="true"><span style="font-size:16px;line-height:1">🏅</span></span><span class="lat-nm"><span class="nav-longo">Caderno de Favoritos</span><span class="nav-curto">Favoritos</span></span></button>
+        <button type="button" onclick="irParaSimulados()" id="nav-simulados" class="lat-it" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span><span class="lat-nm"><span class="nav-longo">Simulados</span><span class="nav-curto">Simulados</span></span></button>
         <button type="button" onclick="navigate('historico')" id="nav-historico" class="lat-it" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span><span class="lat-nm"><span class="nav-longo">Histórico</span><span class="nav-curto">Histórico</span></span></button>
       </div>
     </nav>
@@ -1377,6 +1378,7 @@
       <span class="lat-grt" id="mais-g">Acompanhamento</span>
       <button type="button" class="mais-lk" data-tela="erros" onclick="irPeloMais('erros')" style="--li:var(--li-erros);--lb:var(--lb-erros)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-book-bookmark"></i></span> Caderno de Erros</button>
       <button type="button" class="mais-lk" data-tela="favoritos" onclick="irPeloMais('favoritos')" style="--li:var(--li-fav);--lb:var(--lb-fav)"><span class="lat-ic" aria-hidden="true"><span style="font-size:15px;line-height:1">🏅</span></span> Caderno de Favoritos</button>
+      <button type="button" class="mais-lk" data-tela="simulados" onclick="fecharMaisMovel(); irParaSimulados()" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span> Simulados</button>
       <button type="button" class="mais-lk" data-tela="historico" onclick="irPeloMais('historico')" style="--li:var(--li-azul);--lb:var(--lb-azul)"><span class="lat-ic" aria-hidden="true"><i class="fa-solid fa-chart-column"></i></span> Histórico</button>
       <div class="mais-duo">
         <button type="button" class="mais-lk mais-bt" onclick="fecharMaisMovel(); abrirModalBackup()"><i class="fa-solid fa-shield-halved text-brand" aria-hidden="true"></i> Backup &amp; Segurança</button>
@@ -2607,6 +2609,13 @@
     maisFoco = null;
   }
   function irPeloMais(tela) { fecharMaisMovel(); navigate(tela); }
+  // Simulados fica no Painel: abre o Painel, rola até a seção e posiciona o foco no botão "Novo simulado"
+  function irParaSimulados() {
+    navigate('dashboard');
+    const sec = document.getElementById('sm'); if (!sec) return;
+    sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const b = document.getElementById('sm-novo'); if (b) setTimeout(() => b.focus({ preventScroll: true }), 300);
+  }
   document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fecharMaisMovel(); });
   // contadores da navegação: revisões de hoje + atrasadas (vermelho se houver atrasada) e blocos que faltam na letra/dia atual
   function atualizarContadoresNav() {
