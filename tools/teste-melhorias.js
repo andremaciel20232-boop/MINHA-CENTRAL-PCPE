@@ -297,6 +297,23 @@ const ok = (c, msg, extra = '') => { console.log((c ? 'OK    ' : 'FALHA ') + msg
   ok(page.erros.length === 0, 'PLANO_PCPE real: sem erros de JavaScript', page.erros.join('|'));
   await page.close();
 
+
+  // ============ Botão Simulados no menu (Acompanhamento) ============
+  for (const larg of [1280, 390]) {
+    page = await novaPagina(larg);
+    if (larg === 390) { await page.click('#bn-mais'); await page.waitForTimeout(150); await page.click('.mais-lk[data-tela="simulados"]'); }
+    else { await page.click('#nav-simulados'); }
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(() => {
+      const sec = document.getElementById('sm').getBoundingClientRect(), dash = !document.getElementById('view-dashboard').classList.contains('hidden');
+      return { dash, perto: sec.top < innerHeight && sec.bottom > 0, foco: document.activeElement && document.activeElement.id === 'sm-novo' };
+    });
+    ok(r.dash && r.perto && r.foco, `Simulados (${larg}px): botão leva ao Painel, rola até a seção e foca "Novo simulado"`, JSON.stringify(r));
+    await semRolagem(page, `botão Simulados (${larg}px)`);
+    ok(page.erros.length === 0, `Simulados (${larg}px): botão sem erros de JavaScript`, page.erros.join('|'));
+    await page.close();
+  }
+
   // ============ Migração: dados que já existiam continuam iguais ============
   page = await novaPagina();
   const legado = await page.evaluate(() => {
